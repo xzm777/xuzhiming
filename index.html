@@ -3,291 +3,914 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4A0A0D">
-<meta name="description" content="马克思主义实践作业：用唯物辩证法认识青年成长的两难——破“卷”与“躺”之困">
-<title>破“卷”与“躺”之困 · 用唯物辩证法认识青年成长的两难</title>
-<script>document.documentElement.classList.add('js');</script>
+<meta name="theme-color" content="#f3efe6">
+<title>破“内卷”与“平躺”之困 · 用唯物辩证法认识青年成长的两难</title>
+<meta name="description" content="马克思主义基本原理实践作业：以唯物辩证法的现象与本质、对立统一、质量互变、否定之否定、普遍联系与实践观点，剖析当代青年“内卷”与“平躺”的两难困境。小组成员：许志明 乔雍凯。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2b25'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3efe6'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f3efe6' stroke-opacity='.72' stroke-width='2' stroke-dasharray='3 5'/%3E%3C/svg%3E">
 <style>
-/* ============ 基础 ============ */
-*,*::before,*::after{box-sizing:border-box;}
-
+/* ============================================================
+   0. 基础
+   ============================================================ */
 :root{
-  --red-900:#3A080A;
-  --red-800:#5E0F12;
-  --red-700:#8C1C1C;
-  --red-600:#A82524;
-  --gold:#C09A54;
-  --gold-soft:#E3D0A6;
-  --gold-pale:#F0E6CE;
-  --ink:#211F1C;
-  --ink-2:#3D3933;
-  --ink-3:#6E675C;
-  --paper:#F7F4EE;
-  --paper-2:#EFEAE1;
-  --white:#FFFDF9;
-  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
-  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --paper:#f3efe6;
+  --paper-2:#fbf8f1;
+  --ink:#1c1a17;
+  --ink-2:#3a3630;
+  --muted:#8b8375;
+  --red:#9e2b25;
+  --red-2:#b8332c;
+  --gold:#b08d57;
+  --line:rgba(28,26,23,.12);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC","Source Han Serif CN",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;
-  font-family:var(--sans);
-  background:var(--paper);
+  margin:0;min-height:100vh;overflow-x:hidden;
+  font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);
+  background-color:var(--paper);
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(192,154,84,.07), transparent 42%),
-    radial-gradient(circle at 88% 94%, rgba(140,28,28,.06), transparent 46%);
-  background-attachment:fixed;
-  color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+    radial-gradient(1200px 760px at 50% -14%,#fdfbf6 0,rgba(253,251,246,0) 58%),
+    radial-gradient(900px 620px at 88% 112%,#efe7d8 0,rgba(239,231,216,0) 62%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+[hidden]{display:none!important}
+::selection{background:rgba(158,43,37,.18)}
+
+/* ============================================================
+   1. 顶栏
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,239,230,.84);
+  -webkit-backdrop-filter:saturate(1.3) blur(14px);
+  backdrop-filter:saturate(1.3) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.tb-inner{
+  max-width:1180px;margin:0 auto;height:62px;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:none}
+.brand-mark{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  background:radial-gradient(120% 120% at 30% 20%,#b13c34,#7d1f1b);
+  color:#f8f1e2;display:grid;place-items:center;
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  box-shadow:0 6px 14px -6px rgba(109,22,17,.7),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text b{font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.bt-short{display:none}
+.brand-text i{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.16em;white-space:nowrap}
+.tb-meta{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.tb-course{padding-right:18px;border-right:1px solid var(--line)}
+.tb-members b{color:var(--ink-2);font-weight:600;letter-spacing:.06em}
+.progress{height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .12s linear;opacity:0}
+body.is-page .progress{opacity:1}
+
+/* ============================================================
+   2. 首页 · 环形图
+   ============================================================ */
+.view{position:relative;z-index:1}
+#home{
+  min-height:calc(100vh - 64px);padding:26px 20px 34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+}
+.orbit{
+  position:relative;margin:0 auto;
+  width:min(84vmin,632px,calc(100vh - 230px));
+  aspect-ratio:1/1;
+  font-size:clamp(8px,1.55vmin,14px);
+}
+.orbit::before{
+  content:"";position:absolute;inset:16%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(158,43,37,.11) 0,rgba(158,43,37,0) 66%);
+}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring-1{inset:13.2%;border:1px dashed rgba(158,43,37,.2);animation:spin 110s linear infinite}
+.ring-2{inset:2.4%;border:1px solid rgba(28,26,23,.07)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links line{
+  stroke:rgba(158,43,37,.2);stroke-width:.28;
+  transition:stroke .3s ease,stroke-width .3s ease;
+}
+.links line.on{stroke:rgba(158,43,37,.72);stroke-width:.52}
+
+/* 中心圆 */
+.core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:41%;aspect-ratio:1/1;border-radius:50%;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.55em;padding:0;text-align:center;text-decoration:none;
+  color:#f8f1e2;border:1px solid rgba(176,141,87,.55);
+  background:radial-gradient(125% 125% at 30% 16%,#b53d35 0%,#96261f 44%,#6b1611 100%);
+  box-shadow:0 32px 64px -30px rgba(109,22,17,.8),
+             inset 0 1px 0 rgba(255,255,255,.16),
+             inset 0 -30px 60px -40px rgba(0,0,0,.6);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;
+}
+.core:hover,.core:focus-visible{
+  transform:translate(-50%,-50%) scale(1.028);
+  box-shadow:0 38px 74px -28px rgba(109,22,17,.9),inset 0 1px 0 rgba(255,255,255,.2);
+  outline:none;
+}
+.core-kicker{
+  font-size:.63em;letter-spacing:.26em;text-indent:.26em;
+  color:rgba(248,241,226,.66);
+}
+.core-title{
+  display:flex;flex-direction:column;
+  font-family:var(--serif);font-weight:700;font-size:1.95em;line-height:1.34;
+  letter-spacing:.045em;text-shadow:0 2px 20px rgba(0,0,0,.25);
+}
+.core-title span{white-space:nowrap}
+.core-rule{display:block;width:2.4em;height:1px;background:rgba(248,241,226,.42);margin:.35em 0 .1em}
+.core-sub{font-size:.72em;line-height:1.65;color:rgba(248,241,226,.84);letter-spacing:.06em;max-width:88%}
+.core-go{
+  display:flex;align-items:center;gap:.4em;margin-top:.4em;
+  font-size:.6em;letter-spacing:.2em;color:rgba(248,241,226,.55);
+  transition:color .3s ease,letter-spacing .3s ease;
+}
+.core:hover .core-go{color:rgba(248,241,226,.92);letter-spacing:.26em}
+
+/* 环绕节点 */
+.nodes{position:absolute;inset:0;pointer-events:none}
+.node{
+  position:absolute;pointer-events:auto;
+  left:calc(50% + (var(--x) * 1%));
+  top:calc(50% + (var(--y) * 1%));
+  transform:translate(-50%,-50%);
+  width:17%;aspect-ratio:1/1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16em;
+  text-decoration:none;color:var(--ink);
+  background:rgba(251,248,241,.94);
+  border:1px solid rgba(158,43,37,.26);
+  box-shadow:0 12px 26px -20px rgba(28,26,23,.65),inset 0 1px 0 #fff;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease,
+             border-color .3s ease,box-shadow .38s ease,opacity .55s ease;
+}
+.orbit:not(.ready) .node{opacity:0;transform:translate(-50%,-50%) scale(.9)}
+.node:hover,.node:focus-visible{
+  transform:translate(-50%,-50%) scale(1.085);
+  background:var(--red);color:#f8f1e2;border-color:var(--red);
+  box-shadow:0 20px 34px -16px rgba(109,22,17,.6);
+  outline:none;
+}
+.node-num{
+  font-family:var(--serif);font-size:.66em;letter-spacing:.14em;text-indent:.14em;
+  color:var(--gold);transition:color .3s ease;
+}
+.node:hover .node-num{color:rgba(248,241,226,.72)}
+.node-name{
+  font-family:var(--serif);font-weight:700;font-size:1.4em;line-height:1;
+  letter-spacing:.08em;text-indent:.08em;
+}
+.node-sub{font-size:.62em;line-height:1.2;color:var(--muted);transition:color .3s ease;letter-spacing:.02em}
+.node:hover .node-sub{color:rgba(248,241,226,.82)}
+
+.hint{
+  margin:20px 0 0;display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:.2em;color:var(--muted);text-indent:.2em;
+}
+.hint::before,.hint::after{content:"";width:28px;height:1px;background:var(--line)}
+.hint-m{display:none}
+.foot{
+  margin-top:16px;display:flex;align-items:center;gap:14px;
+  font-size:11.5px;letter-spacing:.12em;color:var(--muted);
+}
+.foot .dot{width:3px;height:3px;border-radius:50%;background:rgba(158,43,37,.45)}
+
+/* ============================================================
+   3. 章节页
+   ============================================================ */
+.article{max-width:764px;margin:0 auto;padding:44px 24px 72px}
+.page-enter{animation:pageIn .52s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.backlink{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:30px;
+  font-size:12px;letter-spacing:.14em;color:var(--muted);text-decoration:none;
+  transition:color .25s ease,gap .25s ease;
+}
+.backlink:hover{color:var(--red);gap:11px}
+.hero{display:flex;align-items:flex-start;gap:20px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.hero-num{
+  flex:none;margin-top:2px;
+  font-family:var(--serif);font-weight:700;font-size:72px;line-height:.85;
+  letter-spacing:-.03em;color:rgba(158,43,37,.14);
+}
+.hero-body{flex:1;min-width:0}
+.kicker{
+  display:block;font-size:11px;letter-spacing:.32em;text-indent:.32em;
+  color:var(--red);font-family:var(--serif);
+}
+.hero h1{
+  margin:12px 0 0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(23px,3.4vw,32px);line-height:1.42;letter-spacing:.02em;
+}
+.lead{
+  margin:18px 0 0;padding-left:16px;border-left:3px solid var(--red);
+  font-size:15.5px;line-height:1.95;color:var(--ink-2);
+}
+.block{margin-top:44px}
+.block-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.block-h .t{
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.26em;text-indent:.26em;
+  color:var(--red);
+}
+.block-h .n{font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.85}
+.block-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.pr p,.principle p{
+  margin:0 0 15px;font-size:15.8px;line-height:2.05;color:#302d28;
+  text-align:justify;text-justify:inter-ideograph;
+}
+.pr p:last-child,.principle p:last-child{margin-bottom:0}
+.principle{
+  padding:22px 24px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(176,141,87,.11),rgba(176,141,87,.035));
+  border:1px solid rgba(176,141,87,.34);border-left:3px solid var(--gold);
+}
+.principle p{font-family:var(--serif);font-size:15.5px;color:#37322a;line-height:2.1}
+.points{list-style:none;margin:0;padding:0;counter-reset:p}
+.points li{
+  position:relative;padding-left:34px;margin-bottom:13px;
+  font-size:15.5px;line-height:1.95;color:#302d28;
+}
+.points li::before{
+  counter-increment:p;content:counter(p);
+  position:absolute;left:0;top:.35em;
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:10.5px;color:var(--red);
+  border:1px solid rgba(158,43,37,.34);
+}
+.points li:last-child{margin-bottom:0}
+.coda{
+  margin-top:44px;padding:24px 26px;border-radius:2px;
+  background:rgba(251,248,241,.75);border:1px solid var(--line);
+  border-left:3px solid rgba(158,43,37,.55);
+  font-family:var(--serif);font-size:15.5px;line-height:2.12;color:#33302a;
+  text-align:justify;text-justify:inter-ideograph;
+}
+.quote{
+  position:relative;margin:50px 0 0;padding:26px 28px 22px 54px;
+  background:rgba(158,43,37,.045);border-radius:2px;border-left:3px solid var(--red);
+}
+.quote::before{
+  content:"\201C";position:absolute;left:15px;top:6px;
+  font-family:var(--serif);font-size:48px;line-height:1;color:rgba(158,43,37,.26);
+}
+.quote p{margin:0;font-family:var(--serif);font-size:16px;line-height:2;color:#37322a}
+.quote cite{display:block;margin-top:14px;font-style:normal;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.05em}
+
+/* 翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
+.pager a{
+  display:flex;flex-direction:column;gap:7px;padding:15px 18px;border-radius:3px;
+  border:1px solid var(--line);background:rgba(251,248,241,.6);
+  text-decoration:none;color:inherit;
+  transition:border-color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.pager a:hover{border-color:rgba(158,43,37,.45);background:#fff;transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(28,26,23,.7)}
+.pager .dir{font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+.pager .tt{font-family:var(--serif);font-size:15px;line-height:1.5}
+.pager a.next{align-items:flex-end;text-align:right}
+
+/* 章节索引 */
+.chips{margin-top:46px}
+.chips-label{
+  display:block;font-size:11px;letter-spacing:.28em;text-indent:.28em;
+  color:var(--muted);margin-bottom:14px;
+}
+.chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.chip-list a{
+  display:inline-flex;align-items:center;padding:7px 13px;border-radius:2px;
+  border:1px solid var(--line);background:rgba(251,248,241,.6);
+  font-size:12.5px;color:var(--ink-2);text-decoration:none;letter-spacing:.04em;
+  transition:border-color .22s ease,color .22s ease,background .22s ease;
+}
+.chip-list a:hover{border-color:rgba(158,43,37,.45);color:var(--red);background:#fff}
+.chip-list a.on{background:var(--red);border-color:var(--red);color:#f8f1e2}
+.sign{
+  margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+  font-size:11.5px;letter-spacing:.12em;color:var(--muted);
 }
 
-img,svg{display:block;max-width:100%;}
-button{font-family:inherit;}
+/* 右侧导航 */
+.rail{
+  position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:13px;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+body.is-page .rail{opacity:1;pointer-events:auto}
+.rail a{position:relative;width:7px;height:7px;border-radius:50%;background:rgba(28,26,23,.16);transition:background .25s ease,transform .25s ease}
+.rail a:hover{background:var(--red);transform:scale(1.45)}
+.rail a.on{background:var(--red);box-shadow:0 0 0 3px rgba(158,43,37,.14)}
+.rail a span{
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  white-space:nowrap;font-size:11px;color:var(--ink-2);
+  background:rgba(251,248,241,.96);border:1px solid var(--line);
+  padding:3px 8px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.rail a:hover span{opacity:1}
+@media (max-width:1180px){.rail{display:none}}
 
-/* ============ 顶部滚动进度 ============ */
-#progressBar{
-  position:fixed;top:0;left:0;height:3px;width:0;
-  background:linear-gradient(90deg,var(--red-700),var(--gold));
-  z-index:120;
-  transition:width .08s linear;
-  box-shadow:0 0 10px rgba(192,154,84,.5);
+/* ============================================================
+   4. 响应式
+   ============================================================ */
+@media (max-width:980px){
+  .tb-course{display:none}
+  .brand-text i{display:none}
+}
+@media (max-width:620px){
+  .tb-inner{height:56px;padding:0 14px;gap:10px}
+  .bt-long{display:none}
+  .bt-short{display:inline}
+  .tm-label{display:none}
+  .tb-members{font-size:11px;letter-spacing:.04em}
+}
+@media (max-width:860px){
+  #home{min-height:auto;padding:22px 16px 30px}
+  .orbit{
+    width:100%;max-width:520px;aspect-ratio:auto;
+    font-size:14px;display:flex;flex-direction:column;gap:14px;
+  }
+  .orbit::before,.ring,.links{display:none!important}
+  .core{
+    position:static;transform:none!important;width:100%;aspect-ratio:auto;
+    border-radius:16px;padding:34px 22px;gap:0;
+  }
+  .core-title{font-size:1.62em}
+  .core-kicker{font-size:.68em}
+  .core-sub{font-size:.8em;max-width:none}
+  .core-go{font-size:.68em;margin-top:12px}
+  .nodes{position:static;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:auto}
+  .node{
+    position:static;transform:none;width:auto;aspect-ratio:auto;
+    border-radius:12px;padding:15px 12px;gap:5px;
+    box-shadow:0 8px 18px -16px rgba(28,26,23,.7);
+  }
+  .node:hover,.node:focus-visible{transform:none;box-shadow:0 10px 22px -14px rgba(109,22,17,.55)}
+  .node-name{font-size:1.32em}
+  .node-sub{font-size:.72em}
+  .orbit:not(.ready) .node{transform:scale(.96)}
+  .article{padding:26px 18px 58px}
+  .hero{gap:14px}
+  .hero-num{font-size:48px;margin-top:6px}
+  .hero h1{font-size:22px}
+  .lead{font-size:15px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{align-items:flex-start;text-align:left}
+  .sign{flex-direction:column;gap:6px}
+  .hint{font-size:11px;letter-spacing:.14em;text-align:center}
+  .hint-d{display:none}
+  .hint-m{display:inline}
+  .foot{flex-direction:column;gap:6px;text-align:center}
+  .foot .dot{display:none}
+}
+@media (max-width:359px){
+  .tb-members{font-size:10.5px}
+  .nodes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="is-home">
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="#/" aria-label="返回总览">
+      <span class="brand-mark" aria-hidden="true">辩</span>
+      <span class="brand-text">
+        <b><span class="bt-long">唯物辩证法 · 青年成长的两难</span><span class="bt-short">唯物辩证法</span></b>
+        <i>马克思主义基本原理　实践作业</i>
+      </span>
+    </a>
+    <div class="tb-meta">
+      <span class="tb-course">破“内卷”与“平躺”之困</span>
+      <span class="tb-members"><span class="tm-label">小组成员　</span><b>许志明</b>　<b>乔雍凯</b></span>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- ============ 视图：总览（环形图） ============ -->
+  <section id="home" class="view">
+    <div class="orbit" id="orbit">
+      <div class="ring ring-1" aria-hidden="true"></div>
+      <div class="ring ring-2" aria-hidden="true"></div>
+      <svg class="links" id="links" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+
+      <a class="core" href="#/p/0" aria-label="进入导言">
+        <span class="core-kicker">唯物辩证法 · 八个环节</span>
+        <span class="core-title">
+          <span>破“内卷”</span>
+          <span>与“平躺”之困</span>
+        </span>
+        <span class="core-rule" aria-hidden="true"></span>
+        <span class="core-sub">用唯物辩证法认识青年成长的两难</span>
+        <span class="core-go">进入导言 →</span>
+      </a>
+
+      <div class="nodes" id="nodes"></div>
+    </div>
+
+    <p class="hint">
+      <span class="hint-d">点击任一圆环，进入对应章节</span>
+      <span class="hint-m">点击任一卡片，进入对应章节</span>
+    </p>
+    <footer class="foot">
+      <span>小组成员：许志明　乔雍凯</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>马克思主义基本原理 · 实践作业</span>
+    </footer>
+  </section>
+
+  <!-- ============ 视图：章节页 ============ -->
+  <section id="page" class="view" hidden></section>
+</main>
+
+<nav class="rail" id="rail" aria-label="章节导航"></nav>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   一、内容数据
+   ============================================================ */
+var SECTIONS = [
+  {
+    num:'01', name:'现象', sub:'两种表象',
+    kicker:'第一章　现象之辨',
+    title:'同一困局的两副面孔',
+    lead:'内卷与平躺不是两种人生态度，而是同一结构下的两种反应方式。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '现象是事物的外部联系和表面特征，本质是事物的根本性质。现象表现本质，又常常以颠倒的、片面的形式表现本质。科学的任务，正是透过现象把握本质。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '“内卷”最初被用来描述一类“没有发展的增长”：在总量不变的前提下，个体的投入不断增加，边际收益却持续递减。它并不等于努力，而是努力的通货膨胀——投入越多，单位投入越不值钱，于是只能投入更多。',
+        '“平躺”则是对这种通货膨胀的被动回应：既然边际收益趋近于零，那么“理性”的选择就是退出赛道、压缩欲望、降低消耗。它不是没有欲望，而是把欲望调低到与回报相称的水平。',
+        '表面上看，前者是奋斗，后者是放弃，价值取向截然相反；实质上，两者共享同一个前提——把人生窄化为一场单一指标的排位赛。内卷者与平躺者用的是同一把尺子，只是选择了不同的站位。这正是现象层面的对立，掩盖了本质层面的同一。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '不做简单的道德评判。“不努力”“不上进”这类判断停留在现象表层，无助于理解处境，更无助于改变处境。',
+        '警惕概念混用：把内卷误认为奋斗，会把自我消耗当成美德；把平躺误认为淡泊，会把停滞当成清醒。',
+        '认识的起点是如实描述现象。先把“是什么”说清楚，再谈“为什么”和“怎么办”。'
+      ]}
+    ],
+    quote:{ text:'如果事物的表现形式和事物的本质会直接合而为一，一切科学就成为多余的了。', from:'马克思《资本论》第三卷' }
+  },
+  {
+    num:'02', name:'根源', sub:'社会存在',
+    kicker:'第二章　根源之问',
+    title:'社会存在决定社会意识',
+    lead:'与其说青年“心态出了问题”，不如说结构在青年的意识中留下了投影。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '社会存在决定社会意识，社会意识反作用于社会存在。人的本质“在其现实性上，是一切社会关系的总和”。分析一种观念，必须回到产生这种观念的物质生活条件。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '其一，评价尺度单一。升学、就业、晋升长期依赖少数可量化的指标，指标之外的能力与价值难以被承认，个体只能在同一条窄路上相互挤压。尺子只有一把，竞争就必然是排他的。',
+        '其二，优质资源相对稀缺且分布不均。当“好位置”的供给增长慢于追逐者的增长，竞争强度便不以个人意志为转移地上升。这不是谁想卷，而是不卷就可能被挤出。',
+        '其三，技术放大了比较。社交媒体把“他人的高光”集中呈现，个体对自身位置的判断被持续扰动，焦虑获得了技术性的放大。人比较的对象，从“身边的人”变成了“全网的样本”。',
+        '其四，劳动的异化色彩。当劳动产品、劳动过程与劳动者相分离，劳动便从“确证自己”退化为“证明自己比别人强”，竞争因此失去了内在目的，只剩下外在排名。',
+        '可见，内卷不是某一代人的品质缺陷，而是特定社会关系在个体心理上的投影。承认这一点不是推卸责任，而是把批判对准真正的原因。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '反对两种片面：把困境全部归因于个人（唯内因论），或全部归因于结构（宿命论）。',
+        '社会意识具有相对独立性，也有能动的反作用：青年可以改变自己与结构相处的方式。',
+        '分析问题从“人—社会”的关系入手，而不是从抽象的“人性”入手。'
+      ]}
+    ],
+    quote:{ text:'不是人们的意识决定人们的存在，相反，是人们的社会存在决定人们的意识。', from:'马克思《〈政治经济学批判〉序言》' }
+  },
+  {
+    num:'03', name:'矛盾', sub:'对立统一',
+    kicker:'第三章　矛盾之法',
+    title:'在对立中把握统一',
+    lead:'内卷与平躺是一对矛盾，相互依存、相互贯通，并在一定条件下相互转化。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '矛盾即对立统一。同一性指矛盾双方相互依存、相互贯通；斗争性指相互排斥、相互分离。矛盾是事物发展的根本动力。矛盾分析法要求我们：在对立中把握统一，在统一中把握对立。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '相互依存：没有内卷的压力，就没有平躺的冲动；而没有平躺者的退出，“卷”的强度反而更高——退出者留下的空缺被更激烈的竞争填补，留下的人被推向更极端的投入。二者互为条件，共同维系着同一个评价体系。',
+        '相互转化：“卷不动了”就转为“躺”；“躺不平”——生活成本、家庭期待、自我否定仍在——又被拽回“卷”。这种钟摆式的往返，正是矛盾双方力量对比发生变化的表现。',
+        '同一性中的斗争性：二者又彼此否定。内卷指责平躺“不思进取”，平躺嘲讽内卷“自我消耗”。这种相互否定恰恰说明，它们谁也离不开谁：一方总是以另一方为参照来定义自己。',
+        '方法论意义：既不能靠“更努力”消灭内卷（那只是加大内卷），也不能靠“彻底躺下”消灭焦虑（那只是把矛盾压入地下）。真正的出路是改变矛盾赖以存在的条件——评价尺度、机会结构，以及个人对自身价值的理解方式。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '坚持两点论：看问题同时看到对立面，不用一个判断覆盖全部事实。',
+        '坚持重点论：不同阶段抓住不同的主要矛盾——是能力不足，还是方向错误，还是评价错位。',
+        '拒绝非此即彼。“要么卷，要么躺”本身就是一个伪命题，它把矛盾的双方当成了仅有的两个选项。'
+      ]}
+    ],
+    quote:{ text:'事物发展的根本原因，不是在事物的外部而是在事物的内部，在于事物内部的矛盾性。', from:'毛泽东《矛盾论》' }
+  },
+  {
+    num:'04', name:'度量', sub:'质量互变',
+    kicker:'第四章　量质之度',
+    title:'从量变到质变的关节点',
+    lead:'努力本身不是内卷；超过“度”的量的积累，才会走向自己的反面。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '量变是质变的必要准备，质变是量变的必然结果。度是保持事物质的稳定性的数量界限，是质与量的统一。把握“适度”原则，就是把握关节点。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '投入时间从每天两小时到四小时，通常带来能力的线性增长；从八小时到十二小时，越过某个关节点之后，增长不再主要来自能力，而来自对休息、健康与人际关系的透支——收益递减，代价递增。这就是从“奋斗”到“内耗”的质变。',
+        '平躺同样有它的度。短期休整是恢复，是新的量变的准备；长期停摆则使已有能力发生退化性的质变，“休息”于是变成了“荒废”。离开度的把握，奋斗与休整都会走向自己的反面。',
+        '质变又为新的量变开辟道路。把目标从“排名前百分之十”改为“掌握一项可迁移的能力”，这不是降低要求，而是更换了质的规定性——在新的质上，量的积累重新有了意义，并且不再以他人的位置为尺度。',
+        '因此，“反内卷”不等于“减少投入”，而是“更换赛道的规定性”。判断标准不是投入多少，而是这份投入是否在积累可迁移的能力、是否可以持续。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '用“边际收益／边际代价”给自己划线，而不是用他人的投入强度划线。',
+        '允许阶段性休整，但为休整设定终点与新的起点，防止量变方向失控。',
+        '追求跃迁式的质变，而不是在同质层面无限加码。'
+      ]}
+    ],
+    quote:{ text:'量变改变事物的质，质变同样也改变事物的量。', from:'恩格斯《反杜林论》' }
+  },
+  {
+    num:'05', name:'扬弃', sub:'辩证否定',
+    kicker:'第五章　否定之否',
+    title:'辩证否定与螺旋上升',
+    lead:'平躺是对内卷的否定，但这是形而上学的否定；成长需要的是扬弃。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '辩证的否定是事物的自我否定，是发展的环节，也是联系的环节，其实质是“扬弃”——既克服又保留。事物经过两次否定、三个阶段，呈现“肯定—否定—否定之否定”的螺旋式上升。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '第一阶段，肯定：内卷。以他人的尺度为尺度，以排位为意义，把自我价值寄托于比较之中。',
+        '第二阶段，否定：平躺。全盘否定竞争，连同奋斗的合理内核一并抛弃。这是“恶劣的否定”——它只在形式上宣布独立，实质上仍被否定的对象所规定：因为是“为了反对卷而躺”，所以依然由“卷”来定义自己。',
+        '第三阶段，否定之否定：自觉的成长。克服盲目的比较逻辑，保留奋斗的合理内核——专注、积累、创造——在新的基础上重建意义：为自己认定的问题而投入。',
+        '此时“努力”仿佛回到了起点，却是在更高层次上的复归：不是为排名而劳动，而是为确证自身而劳动。螺旋说明，简单地说“不”带不来自由；只有既克服又保留，才能把否定转化为发展的环节。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '对既有的生活方式做具体分析，反对全盘否定，也反对全盘肯定。',
+        '把批判的对象从“努力”转向“盲目的比较”，保住奋斗的合理内核。',
+        '允许自己“绕一圈再回来”：那不是倒退，是螺旋上升的必要路径。'
+      ]}
+    ],
+    quote:{ text:'共产主义是私有财产即人的自我异化的积极的扬弃，因而是通过人并且为了人而对人的本质的真正占有。', from:'马克思《1844年经济学哲学手稿》' }
+  },
+  {
+    num:'06', name:'联系', sub:'普遍联系',
+    kicker:'第六章　联系之网',
+    title:'普遍联系之网上的纽结',
+    lead:'个人困境不是孤立事件，而是一张关系之网上的纽结。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '世界是普遍联系的统一整体。内因是事物发展的根据，外因是变化的条件，外因通过内因起作用。系统观念要求把对象放在结构中、放在过程中考察。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '纵向看：一个学生的“卷”，连着家庭的期待、学校的评价、就业市场的信号、产业结构的变迁。把它当成个人性格问题，是只见树木不见森林。',
+        '横向看：不同群体的困境彼此关联——升学竞争压低了职业教育的社会评价，学历通胀又反过来推高升学竞争。在这里，原因与结果相互转化，线性归因必然失效。',
+        '内外因的辩证：结构提供条件，个人做出选择。否认外因，会得出“你不够努力”的道德指责；否认内因，会得出“努力无用”的宿命论。二者都是形而上学的片面。个人无法选择时代，但可以选择在时代中如何行动——这正是内因的能动作用。',
+        '系统治理：个人层面（自我定位与能力结构）、学校层面（多元评价与真实反馈）、社会层面（机会供给与劳动保障）需要协同。任何单点突破，都不足以解开这个结。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '分析问题先画“关系图”，而不是列“责任表”。',
+        '区分可控与不可控，把力气用在可控变量上。',
+        '把个人成长放进共同体中理解：他人的发展不是我的天花板。'
+      ]}
+    ],
+    quote:{ text:'每个人的自由发展是一切人的自由发展的条件。', from:'马克思、恩格斯《共产党宣言》' }
+  },
+  {
+    num:'07', name:'实践', sub:'改变世界',
+    kicker:'第七章　实践之行',
+    title:'问题在于改变世界',
+    lead:'破局不在思辨，而在实践；认识的真理性只能由实践来检验。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '实践是认识的基础——是认识的来源、动力、目的，也是检验认识真理性的唯一标准。实践性是马克思主义最鲜明的品格。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '关于内卷与平躺的讨论，很容易停留在话语层面：分析文章读了一篇又一篇，焦虑并未减少。原因在于，这些讨论只完成了“解释世界”，没有进入“改变世界”的环节。',
+        '认识的深化只能在实践中进行。只有真的去做一件事，才会知道自己适合什么、什么强度是可持续的、哪一种努力会产生真实效果。这些问题没有先验答案。',
+        '实践也是破除比较焦虑最有效的方式。焦虑的对象是“想象中的排名”，实践的对象是“具体的问题”。当注意力从“我排第几”转向“这件事怎么做好”，评价的坐标系就发生了改变——这正是认识在实践中的重构。',
+        '实践还提供反馈：做一件事两周后的身心状态、能力增量、他人的真实需要，都是比排名更可靠的证据。以这些证据校正认识，判断才会越来越准。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '目标具体化：把“我要赢过别人”换成“我要解决哪一个具体问题”。',
+        '尺度自主化：建立自己的坐标系——能力、健康、关系、意义，四项各自打分，而不是只看一个名次。',
+        '行动小步化：用可控的小量积累替代不可控的排名焦虑，每周交出一件可验证的小成果。',
+        '关系共同体化：把同侪从“参照系”变成“合作者”，把零和博弈转换为正和博弈。'
+      ]}
+    ],
+    quote:{ text:'社会生活在本质上是实践的。', from:'马克思《关于费尔巴哈的提纲》' }
+  },
+  {
+    num:'08', name:'归旨', sub:'全面发展',
+    kicker:'第八章　归旨之远',
+    title:'自由而全面的发展',
+    lead:'破局的最终指向，是人的自由而全面的发展，而不是换一条赛道继续排位。',
+    blocks:[
+      { t:'principle', label:'原理依据', en:'PRINCIPLE', paras:[
+        '从必然王国向自由王国的飞跃，以对必然的认识和对客观世界的改造为前提。人的自由全面发展，是马克思主义全部学说的价值归旨。'
+      ]},
+      { t:'text', label:'现实分析', en:'ANALYSIS', paras:[
+        '如果“反内卷”的结果只是找到一条更隐蔽的赛道继续比较，那不过是矛盾的转移，不是矛盾的解决。辩证法要求把批判进行到底：不仅问“怎样在内卷中活得舒服一点”，还要问“什么样的生活本身值得过”。',
+        '自由不是摆脱一切限制，而是认识规律之后的自觉行动。承认竞争的客观存在，同时拒绝把竞争当作唯一的意义来源——这就是在必然之中争取自由。',
+        '对一个青年而言，这可能意味着：把“我比谁强”换成“我能做成什么”；把“不被淘汰”换成“不断生成新的可能”；把个人的成长汇入共同体的进步。这不是空话，它具体表现为一次次真实的选择——选一个真问题，做一件真事，和一群真的人。'
+      ]},
+      { t:'points', label:'青年启示', en:'REFLECTION', items:[
+        '把“意义”从比较中赎回，交还给具体的劳动与创造。',
+        '把“成长”理解为过程而非名次，允许反复，允许迂回。',
+        '把“个人”放回共同体：一个人的自由发展，以他人的自由发展为条件。'
+      ]},
+      { t:'coda', text:'结语：内卷与平躺，是同一枚硬币的两面。唯物辩证法给我们的，不是一句“既要又要”的和稀泥，而是一套看清结构的目光，和一套改变处境的方法——从现象追问本质，从对立看见统一，从量的积累把握质的跃迁，从简单的否定走向扬弃，从孤立的人走向联系的人，最后从解释世界走向改变世界。这，就是青年破局的辩证法。' }
+    ],
+    quote:{ text:'人以一种全面的方式，也就是说，作为一个完整的人，占有自己的全面的本质。', from:'马克思《1844年经济学哲学手稿》' }
+  }
+];
+
+var INTRO = {
+  num:'00', name:'导言', sub:'从两难出发',
+  kicker:'导言　PROLOGUE',
+  title:'从两难出发',
+  lead:'内卷与平躺，是这几年青年话语中最高频的两个词，也是许多人真实的生活状态。本作业试图用唯物辩证法，把这两种看似对立的处境，放回同一个结构中去理解。',
+  blocks:[
+    { t:'text', label:'选题缘由', en:'WHY', paras:[
+      '内卷与平躺并不只是网络热词。它们是这一代青年对自己处境的概括：一边是被无限加码的竞争，一边是退出竞争之后的低耗维持。面对这样的概括，简单的道德评判（不努力、不上进）与简单的宿命论（结构决定一切、努力无用）都过于省力，也都无助于改变处境。',
+      '唯物辩证法是认识这类“两难”最合适的工具：它要求从现象深入本质，从对立看见统一，从静止看到过程，从解释世界走向改变世界。这不是把原理当作装饰贴在结论上，而是让原理真正参与分析。'
+    ]},
+    { t:'text', label:'分析方法', en:'METHOD', paras:[
+      '全篇以矛盾分析法为主线：先还原现象（是什么），再追问根源（为什么），继而辨析矛盾双方的关系（怎样相互规定），然后用质量互变与否定之否定揭示其运动过程（向何处去），最后以普遍联系和实践观点给出出路（怎么办）。',
+      '每一章对应一条原理。原理在前，分析在后，结论由分析得出——这是本作业在方法上的自我要求。'
+    ]},
+    { t:'points', label:'结构安排', en:'STRUCTURE', items:[
+      '现象之辨：两种表象，同一困局。',
+      '根源之问：社会存在决定社会意识。',
+      '矛盾之法：在对立中把握统一。',
+      '量质之度：从量变到质变的关节点。',
+      '否定之否：辩证否定与螺旋上升。',
+      '联系之网：普遍联系中的个人与结构。',
+      '实践之行：问题在于改变世界。',
+      '归旨之远：自由而全面的发展。'
+    ]},
+    { t:'coda', text:'八个环节在页面上呈环形排列，不是随手的设计：它们相互规定、循环上升，任何一环都不能被单独拎出来当作答案。点击中心圆或任一圆环，即可进入相应章节。' }
+  ],
+  quote:{ text:'人的思维是否具有客观的真理性，这不是一个理论的问题，而是一个实践的问题。', from:'马克思《关于费尔巴哈的提纲》' }
+};
+
+var ALL = [INTRO].concat(SECTIONS);
+var BASE_TITLE = '破“内卷”与“平躺”之困 · 用唯物辩证法认识青年成长的两难';
+var R = 36.5; /* 节点环绕半径（百分比） */
+
+/* ============================================================
+   二、首页渲染
+   ============================================================ */
+var orbit = document.getElementById('orbit');
+var nodesBox = document.getElementById('nodes');
+var svg = document.getElementById('links');
+var homeView = document.getElementById('home');
+var pageView = document.getElementById('page');
+var rail = document.getElementById('rail');
+var progressEl = document.getElementById('progress');
+var nodeEls = [];
+var lineEls = [];
+
+function buildHome(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var frag = document.createDocumentFragment();
+  var svgFrag = document.createDocumentFragment();
+
+  SECTIONS.forEach(function(s, i){
+    var ang = (-90 + i * 45) * Math.PI / 180;
+    var x = +(Math.cos(ang) * R).toFixed(3);
+    var y = +(Math.sin(ang) * R).toFixed(3);
+
+    var a = document.createElement('a');
+    a.className = 'node';
+    a.href = '#/p/' + (i + 1);
+    a.style.setProperty('--x', String(x));
+    a.style.setProperty('--y', String(y));
+    a.setAttribute('aria-label', '第' + s.num + '节 ' + s.title);
+    a.innerHTML =
+      '<span class="node-num">' + s.num + '</span>' +
+      '<span class="node-name">' + s.name + '</span>' +
+      '<span class="node-sub">' + s.sub + '</span>';
+    a.addEventListener('mouseenter', function(){ highlight(i, true); });
+    a.addEventListener('mouseleave', function(){ highlight(i, false); });
+    a.addEventListener('focus', function(){ highlight(i, true); });
+    a.addEventListener('blur', function(){ highlight(i, false); });
+
+    frag.appendChild(a);
+    nodeEls.push(a);
+
+    var line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', '50');
+    line.setAttribute('y1', '50');
+    line.setAttribute('x2', String(50 + x));
+    line.setAttribute('y2', String(50 + y));
+    svgFrag.appendChild(line);
+    lineEls.push(line);
+  });
+
+  nodesBox.appendChild(frag);
+  svg.appendChild(svgFrag);
+
+  nodeEls.forEach(function(n, i){
+    n.style.transitionDelay = (0.16 + i * 0.055).toFixed(3) + 's';
+  });
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){ orbit.classList.add('ready'); });
+  });
+  window.setTimeout(function(){
+    nodeEls.forEach(function(n){ n.style.transitionDelay = '0s'; });
+  }, 1800);
+
+  buildRail();
 }
 
-/* ============ 封面 ============ */
-.cover{
-  position:relative;
-  min-height:100vh;
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:clamp(70px,12vh,120px) clamp(20px,6vw,60px) clamp(60px,10vh,90px);
-  overflow:hidden;
-  color:var(--gold-pale);
-  background:
-    radial-gradient(ellipse at 18% 12%, rgba(168,37,36,.55), transparent 58%),
-    radial-gradient(ellipse at 84% 88%, rgba(107,18,22,.62), transparent 56%),
-    linear-gradient(158deg,#3A080A 0%,#4A0A0D 38%,#240506 100%);
+function highlight(i, on){
+  var line = lineEls[i];
+  if(!line) return;
+  if(on){ line.classList.add('on'); } else { line.classList.remove('on'); }
 }
 
-.cover::before{
-  content:"";
-  position:absolute;inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size:3px 3px;
-  pointer-events:none;
-  opacity:.7;
+/* ============================================================
+   三、侧边导航
+   ============================================================ */
+function buildRail(){
+  var html = '';
+  ALL.forEach(function(item, i){
+    html += '<a href="#/p/' + i + '" data-i="' + i + '" aria-label="' + item.kicker + '">' +
+              '<span>' + item.name + '</span>' +
+            '</a>';
+  });
+  rail.innerHTML = html;
 }
 
-.cover::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(ellipse at center, transparent 42%, rgba(20,3,4,.55) 100%);
-  pointer-events:none;
+function setActiveRail(idx){
+  var links = rail.querySelectorAll('a');
+  for(var i = 0; i < links.length; i++){
+    if(i === idx){ links[i].classList.add('on'); }
+    else{ links[i].classList.remove('on'); }
+  }
 }
 
-.cover-portrait{
-  position:absolute;
-  color:var(--gold);
-  opacity:.14;
-  pointer-events:none;
-  z-index:0;
-}
-.cover-portrait.left{left:-3%;top:10%;width:min(34vw,400px);}
-.cover-portrait.right{right:-3%;bottom:5%;width:min(31vw,360px);opacity:.11;}
-
-.cover-inner{position:relative;z-index:2;max-width:960px;}
-
-.cover-tag{
-  display:inline-block;
-  font-size:clamp(.68rem,1.8vw,.78rem);
-  letter-spacing:.42em;
-  text-indent:.42em;
-  color:var(--gold);
-  border:1px solid rgba(192,154,84,.42);
-  padding:8px 20px 8px 22px;
-  margin-bottom:clamp(30px,5vh,52px);
-  background:rgba(192,154,84,.05);
-}
-
-.cover h1{
-  margin:0;
-  font-family:var(--serif);
-  font-weight:700;
-  font-size:clamp(1.95rem,6.4vw,4.3rem);
-  line-height:1.28;
-  letter-spacing:.045em;
-  color:#FBF5E7;
-  text-shadow:0 2px 30px rgba(0,0,0,.35);
+/* ============================================================
+   四、章节页渲染
+   ============================================================ */
+function renderBlock(b){
+  if(b.t === 'principle'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<div class="principle">' + b.paras.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div>' +
+           '</div>';
+  }
+  if(b.t === 'text'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<div class="pr">' + b.paras.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div>' +
+           '</div>';
+  }
+  if(b.t === 'points'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<ol class="points">' + b.items.map(function(x){ return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>' +
+           '</div>';
+  }
+  if(b.t === 'coda'){
+    return '<div class="coda">' + b.text + '</div>';
+  }
+  return '';
 }
 
-.cover h1 em{
-  font-style:normal;
-  color:var(--gold);
+function pageHTML(item, idx){
+  var prev = ALL[idx - 1];
+  var next = ALL[idx + 1];
+  var chips = '<a href="#/p/0" class="' + (idx === 0 ? 'on' : '') + '"><span>导言</span></a>';
+  SECTIONS.forEach(function(s, i){
+    chips += '<a href="#/p/' + (i + 1) + '" class="' + (idx === i + 1 ? 'on' : '') + '"><span>' + s.num + '　' + s.name + '</span></a>';
+  });
+
+  var prevHTML = prev
+    ? '<a class="prev" href="#/p/' + (idx - 1) + '"><span class="dir">← 上一节</span><span class="tt">' + prev.title + '</span></a>'
+    : '<a class="prev" href="#/"><span class="dir">← 总览</span><span class="tt">返回圆环图</span></a>';
+  var nextHTML = next
+    ? '<a class="next" href="#/p/' + (idx + 1) + '"><span class="dir">下一节 →</span><span class="tt">' + next.title + '</span></a>'
+    : '<a class="next" href="#/"><span class="dir">完成 →</span><span class="tt">返回圆环图</span></a>';
+
+  return '<article class="article page-enter">' +
+      '<a class="backlink" href="#/"><span aria-hidden="true">←</span><span>返回总览</span></a>' +
+      '<header class="hero">' +
+        '<span class="hero-num" aria-hidden="true">' + item.num + '</span>' +
+        '<div class="hero-body">' +
+          '<span class="kicker">' + item.kicker + '</span>' +
+          '<h1>' + item.title + '</h1>' +
+          '<p class="lead">' + item.lead + '</p>' +
+        '</div>' +
+      '</header>' +
+      item.blocks.map(renderBlock).join('') +
+      (item.quote
+        ? '<blockquote class="quote"><p>' + item.quote.text + '</p><cite>' + item.quote.from + '</cite></blockquote>'
+        : '') +
+      '<nav class="pager" aria-label="章节翻页">' + prevHTML + nextHTML + '</nav>' +
+      '<div class="chips"><span class="chips-label">全部章节</span><div class="chip-list">' + chips + '</div></div>' +
+      '<footer class="sign"><span>小组成员：许志明　乔雍凯</span><span>马克思主义基本原理 · 实践作业</span></footer>' +
+    '</article>';
 }
 
-.rule{
-  width:clamp(80px,18vw,150px);
-  height:1px;
-  margin:clamp(28px,4.5vh,44px) auto;
-  background:linear-gradient(90deg,transparent,rgba(192,154,84,.85),transparent);
-  position:relative;
-}
-.rule::after{
-  content:"";
-  position:absolute;left:50%;top:50%;
-  width:7px;height:7px;
-  transform:translate(-50%,-50%) rotate(45deg);
-  background:var(--gold);
-  box-shadow:0 0 14px rgba(192,154,84,.9);
+function showPage(idx){
+  var item = ALL[idx];
+  if(!item){ location.hash = '#/'; return; }
+
+  homeView.hidden = true;
+  pageView.hidden = false;
+  pageView.innerHTML = pageHTML(item, idx);
+
+  document.body.classList.remove('is-home');
+  document.body.classList.add('is-page');
+
+  window.scrollTo(0, 0);
+  updateProgress();
+  setActiveRail(idx);
+  document.title = item.title + ' · ' + '破“内卷”与“平躺”之困';
+
+  var art = pageView.querySelector('.article');
+  art.classList.remove('page-enter');
+  void art.offsetWidth;
+  art.classList.add('page-enter');
 }
 
-.cover h2{
-  margin:0;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(.92rem,2.7vw,1.32rem);
-  letter-spacing:.16em;
-  color:var(--gold-soft);
-  line-height:1.9;
+function showHome(){
+  pageView.hidden = true;
+  pageView.innerHTML = '';
+  homeView.hidden = false;
+
+  document.body.classList.add('is-home');
+  document.body.classList.remove('is-page');
+
+  window.scrollTo(0, 0);
+  progressEl.style.width = '0%';
+  setActiveRail(-1);
+  document.title = BASE_TITLE;
 }
 
-.members{
-  margin-top:clamp(38px,6vh,64px);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:clamp(14px,3vw,26px);
-  font-size:clamp(.82rem,2.2vw,.95rem);
-  letter-spacing:.2em;
-  color:rgba(240,230,206,.85);
-  flex-wrap:wrap;
-}
-.members .dot{
-  width:5px;height:5px;
-  border-radius:50%;
-  background:var(--gold);
-  opacity:.85;
-}
-.members b{font-weight:500;color:#FBF5E7;letter-spacing:.24em;}
-
-.members-label{
-  display:block;
-  width:100%;
-  font-size:.72rem;
-  letter-spacing:.4em;
-  color:rgba(192,154,84,.75);
-  margin-bottom:2px;
+/* ============================================================
+   五、路由
+   ============================================================ */
+function route(){
+  var h = location.hash || '#/';
+  var m = h.match(/^#\/p\/(\d+)$/);
+  if(m){
+    var idx = parseInt(m[1], 10);
+    if(idx >= 0 && idx < ALL.length){ showPage(idx); return; }
+  }
+  showHome();
 }
 
-.scroll-hint{
-  position:absolute;
-  left:50%;
-  bottom:clamp(20px,4vh,38px);
-  transform:translateX(-50%);
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  font-size:.68rem;
-  letter-spacing:.36em;
-  text-indent:.36em;
-  color:rgba(192,154,84,.75);
-}
-.scroll-hint i{
-  display:block;
-  width:1px;height:44px;
-  background:linear-gradient(180deg,rgba(192,154,84,.9),transparent);
-  animation:drop 2.2s ease-in-out infinite;
-  transform-origin:top;
-}
-@keyframes drop{
-  0%{transform:scaleY(.25);opacity:.2;}
-  45%{transform:scaleY(1);opacity:1;}
-  100%{transform:scaleY(.25);opacity:.2;}
+/* ============================================================
+   六、滚动进度
+   ============================================================ */
+function updateProgress(){
+  var el = document.documentElement;
+  var max = el.scrollHeight - el.clientHeight;
+  var top = window.pageYOffset || el.scrollTop || 0;
+  var p = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+  progressEl.style.width = p.toFixed(1) + '%';
 }
 
-/* ============ 侧边导航 ============ */
-.sidenav{
-  position:fixed;
-  right:clamp(14px,2vw,30px);
-  top:50%;
-  transform:translateY(-50%);
-  z-index:80;
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-}
-.sidenav a{
-  position:relative;
-  display:block;
-  width:9px;height:9px;
-  border-radius:50%;
-  border:1px solid rgba(140,28,28,.42);
-  transition:all .35s cubic-bezier(.22,1,.36,1);
-}
-.sidenav a::after{
-  content:attr(data-label);
-  position:absolute;
-  right:20px;top:50%;
-  transform:translateY(-50%) translateX(6px);
-  white-space:nowrap;
-  font-size:.7rem;
-  letter-spacing:.14em;
-  color:var(--red-800);
-  background:var(--white);
-  border:1px solid rgba(140,28,28,.14);
-  padding:4px 10px;
-  opacity:0;
-  pointer-events:none;
-  transition:all .3s;
-}
-.sidenav a:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
-.sidenav a.active{
-  background:var(--red-700);
-  border-color:var(--red-700);
-  transform:scale(1.35);
-  box-shadow:0 0 0 4px rgba(140,28,28,.12);
-}
+/* ============================================================
+   七、事件绑定
+   ============================================================ */
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
 
-/* ============ 板块通用 ============ */
-.section{
-  position:relative;
-  max-width:880px;
-  margin:0 auto;
-  padding:clamp(56px,8.5vw,108px) clamp(20px,5.5vw,42px);
-}
+document.addEventListener('keydown', function(e){
+  if(document.body.classList.contains('is-page')){
+    var m = (location.hash || '').match(/^#\/p\/(\d+)$/);
+    if(!m) return;
+    var idx = parseInt(m[1], 10);
+    if(e.key === 'Escape'){ location.hash = '#/'; }
+    if(e.key === 'ArrowLeft' && idx > 0){ location.hash = '#/p/' + (idx - 1); }
+    if(e.key === 'ArrowRight' && idx < ALL.length - 1){ location.hash = '#/p/' + (idx + 1); }
+  }
+});
 
-.section.alt{
-  max-width:none;
-  background:linear-gradient(180deg,rgba(239,234,225,0),rgba(239,234,225,.78) 12%,rgba(239,234,225,.78) 88%,rgba(239,234,225,0));
-}
-.section.alt > .inner{
-  max-width:880px;
-  margin:0 auto;
-}
-
-.sec-head{
-  display:flex;
-  align-items:baseline;
-  gap:clamp(12px,2.6vw,20px);
-  margin-bottom:clamp(26px,4vw,40px);
-}
-.sec-num{
-  font-family:var(--serif);
-  font-size:clamp(1.5rem,4.4vw,2.1rem);
-  color:var(--gold);
-  line-height:1;
-  opacity:.9;
-  flex:none;
-}
-.sec-head h2{
-  margin:0;
-  font-family:var(--serif)
+buildHome();
+route();
+})();
+</script>
+</body>
+</html>
