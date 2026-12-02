@@ -11,6 +11,7 @@
             box-sizing: border-box;
             font-family: "SimSun", "Microsoft YaHei", serif;
         }
+
         :root {
             --main-red: #9c1822;
             --light-red: #c82423;
@@ -19,14 +20,39 @@
             --bg-light: #f8f6f6;
             --card-bg: #ffffff;
         }
+
         html {
             scroll-behavior: smooth;
         }
+
         body {
             background-color: var(--bg-light);
             color: var(--text-dark);
             line-height: 1.8;
         }
+
+        /* 背景层：马克思恩格斯装饰图 */
+        .bg-decoration {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            z-index: -1;
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Karl_Marx_and_Friedrich_Engels_%28cropped%29.jpg");
+            background-size: cover;
+            background-position: center left;
+            filter: grayscale(30%) brightness(0.55);
+        }
+
+        .bg-decoration::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(123, 16, 26, 0.85), rgba(123, 16, 26, 0.4) 60%, rgba(248, 246, 246, 0));
+            pointer-events: none;
+        }
+
         /* 封面 */
         .cover {
             width: 100%;
@@ -39,171 +65,208 @@
             color: #fff;
             padding: 2rem;
             text-align: center;
+            position: relative;
         }
+
         .cover h1 {
             font-size: clamp(2rem, 6vw, 4rem);
             margin-bottom: 1rem;
             letter-spacing: 6px;
         }
+
         .cover .sub-title {
             font-size: clamp(1rem, 2vw, 1.4rem);
             color: #f0e6cc;
             margin-bottom: 3rem;
         }
+
         .cover .author {
             font-size: 1.1rem;
             color: #f5f0dc;
         }
+
         .down-tip {
             position: absolute;
             bottom: 40px;
             animation: bounce 1.8s infinite;
             margin-top: 6rem;
         }
+
         @keyframes bounce {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(12px);}
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(12px); }
         }
-        /* 侧边目录 */
+
+        /* 侧边目录：紧贴最左边 */
         .sidebar {
             position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            left: 24px;
-            background: rgba(255,255,255,0.92);
-            padding: 20px 16px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100vh;
+            padding: 30px 18px;
             z-index: 99;
-            max-width: 200px;
+            overflow-y: auto;
+            color: #fff;
         }
+
         .sidebar h4 {
-            color: var(--main-red);
-            margin-bottom:12px;
-            border-bottom:1px solid #eee;
-            padding-bottom:6px;
+            color: #f0e6cc;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 8px;
+            font-size: 1.1rem;
         }
+
         .sidebar a {
-            display:block;
-            color:#444;
-            text-decoration:none;
-            padding:6px 4px;
-            font-size:0.9rem;
+            display: block;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 8px 4px;
+            font-size: 0.92rem;
             transition: all 0.3s;
+            line-height: 1.6;
         }
-        .sidebar a:hover,.sidebar a.active{
-            color:var(--main-red);
-            font-weight:bold;
-            padding-left:8px;
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: #fff;
+            font-weight: bold;
+            padding-left: 6px;
+            text-shadow: 0 0 8px rgba(255, 215, 100, 0.6);
         }
-        .menu-toggle{
-            display:none;
-            position:fixed;
-            bottom:24px;
-            left:24px;
-            z-index:100;
-            background:var(--main-red);
-            color:white;
-            border:none;
-            padding:10px 16px;
-            border-radius:8px;
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 100;
+            background: var(--main-red);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
         }
-        /* 正文容器 */
+
+        /* 正文往右挪，避开左侧目录 */
         .container {
-            max-width:900px;
-            margin:0 auto;
+            max-width: 900px;
+            margin-left: 240px;
+            margin-right: auto;
             padding: 60px 30px;
         }
-        .section{
-            background:var(--card-bg);
-            padding:36px 42px;
-            margin-bottom:32px;
-            border-radius:14px;
-            box-shadow:0 2px 12px rgba(0,0,0,0.06);
-            opacity:0;
+
+        .section {
+            background: var(--card-bg);
+            padding: 36px 42px;
+            margin-bottom: 32px;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            opacity: 0;
             transform: translateY(30px);
             transition: all 0.7s ease;
         }
-        .section.show{
-            opacity:1;
+
+        .section.show {
+            opacity: 1;
             transform: translateY(0);
         }
-        .section h2{
-            color:var(--main-red);
-            margin-bottom:18px;
-            padding-bottom:10px;
-            border-bottom:2px solid #eee;
+
+        .section h2 {
+            color: var(--main-red);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
         }
-        p{
-            margin-bottom:16px;
-            font-size:1.05rem;
+
+        p {
+            margin-bottom: 16px;
+            font-size: 1.05rem;
         }
-        .highlight{
-            background-color:#fff2f2;
-            padding:2px 6px;
-            border-radius:4px;
-            transition:0.25s;
+
+        .highlight {
+            background-color: #fff2f2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: 0.25s;
         }
-        .highlight:hover{
-            background-color:#ffe3e3;
+
+        .highlight:hover {
+            background-color: #ffe3e3;
         }
+
         /* 返回顶部 */
-        .back-top{
-            position:fixed;
-            bottom:24px;
-            right:24px;
-            width:44px;
-            height:44px;
-            background:var(--main-red);
-            color:white;
-            border:none;
-            border-radius:50%;
-            font-size:18px;
-            cursor:pointer;
-            opacity:0;
-            visibility:hidden;
-            transition:0.3s;
-            z-index:99;
+        .back-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            background: var(--main-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 99;
         }
-        .back-top.show{
-            opacity:1;
-            visibility:visible;
+
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
         }
+
         /* 移动端适配 */
-        @media(max-width:768px){
-            .sidebar{
-                display:none;
-                top:unset;
-                left:16px;
-                bottom:70px;
-                transform:none;
-                max-width:calc(100% - 32px);
+        @media (max-width: 768px) {
+            .bg-decoration {
+                width: 100%;
+                height: 220px;
+                background-position: top center;
             }
-            .sidebar.open{
-                display:block;
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+                background: rgba(123, 16, 26, 0.97);
             }
-            .menu-toggle{
-                display:block;
+
+            .sidebar.open {
+                transform: translateX(0);
             }
-            .container{
-                padding:30px 16px;
+
+            .menu-toggle {
+                display: block;
             }
-            .section{
-                padding:22px 20px;
+
+            .container {
+                margin-left: 0;
+                padding: 30px 16px;
+            }
+
+            .section {
+                padding: 22px 20px;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- 左侧背景装饰 -->
+    <div class="bg-decoration"></div>
+
     <!-- 封面 -->
     <section class="cover">
         <h1>破“卷”与“躺”之困</h1>
         <div class="sub-title">用唯物辩证法认识青年成长的两难</div>
-        <div class="author">小组成员：许志明 乔雍凯</div>
+        <div class="author">小组成员：许志明、乔雍凯</div>
         <div class="down-tip">▼</div>
     </section>
 
-    <!-- 侧边目录 -->
+    <!-- 紧贴最左侧的固定目录 -->
     <button class="menu-toggle" id="menuBtn">目录</button>
     <div class="sidebar" id="sidebar">
         <h4>目录</h4>
@@ -272,46 +335,47 @@
     <script>
         // 滚动渐入
         const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver((entries)=>{
-            entries.forEach(item=>{
-                if(item.isIntersecting){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(item => {
+                if (item.isIntersecting) {
                     item.target.classList.add('show');
                 }
             })
-        },{threshold:0.12});
-        sections.forEach(s=>observer.observe(s));
+        }, { threshold: 0.12 });
+        sections.forEach(s => observer.observe(s));
 
         // 目录高亮
         const navLinks = document.querySelectorAll('.nav-link');
-        window.addEventListener('scroll',()=>{
+        window.addEventListener('scroll', () => {
             let current = '';
-            sections.forEach(sec=>{
+            sections.forEach(sec => {
                 const top = sec.offsetTop - 120;
-                if(window.scrollY >= top) current = sec.getAttribute('id');
+                if (window.scrollY >= top) current = sec.getAttribute('id');
             })
-            navLinks.forEach(link=>{
+            navLinks.forEach(link => {
                 link.classList.remove('active');
-                if(link.getAttribute('href') === '#'+current) link.classList.add('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
             })
         })
 
         // 返回顶部
         const backTopBtn = document.getElementById('backTop');
-        window.addEventListener('scroll',()=>{
-            if(window.scrollY>400) backTopBtn.classList.add('show');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) backTopBtn.classList.add('show');
             else backTopBtn.classList.remove('show');
         })
-        backTopBtn.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+        backTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // 移动端目录开关
+        // 移动端目录滑出
         const menuBtn = document.getElementById('menuBtn');
         const sidebar = document.getElementById('sidebar');
-        menuBtn.onclick = ()=>sidebar.classList.toggle('open');
-        navLinks.forEach(link=>{
-            link.onclick = ()=>{
-                if(window.innerWidth <=768) sidebar.classList.remove('open');
+        menuBtn.onclick = () => sidebar.classList.toggle('open');
+        navLinks.forEach(link => {
+            link.onclick = () => {
+                if (window.innerWidth <= 768) sidebar.classList.remove('open');
             }
         })
     </script>
+
 </body>
 </html>
