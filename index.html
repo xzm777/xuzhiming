@@ -1,370 +1,317 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>破"卷"与"躺"之困——马克思主义基本原理实践报告</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<style>
-  :root{
-    --red-950:#4a0d13;
-    --red-900:#5c1015;
-    --red-800:#7a1a22;
-    --red-700:#8c1f28;
-    --red-600:#a12731;
-    --gold:#c9a45c;
-    --gold-light:#e6c98a;
-    --gold-pale:#f0e3c2;
-    --ivory:#faf5ea;
-    --paper:#fffdf6;
-    --ink:#2b2320;
-    --ink-soft:#5c534a;
-    --line:#e7dcc4;
-    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
-    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:var(--serif);
-    color:var(--ink);
-    background:var(--ivory);
-    line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none;}
-
-  /* 顶部阅读进度条 */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;
-    background:linear-gradient(90deg,var(--red-700),var(--gold));
-    z-index:1000;transition:width .1s linear;
-  }
-
-  /* ===== 导航 ===== */
-  nav{
-    position:sticky;top:0;z-index:900;
-    background:rgba(250,245,234,.92);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:1080px;margin:0 auto;padding:0 24px;
-    display:flex;align-items:center;gap:18px;height:58px;
-  }
-  .nav-brand{
-    font-weight:700;color:var(--red-800);letter-spacing:.06em;
-    white-space:nowrap;font-size:15px;
-  }
-  .nav-links{
-    display:flex;gap:4px;margin-left:auto;overflow-x:auto;
-    scrollbar-width:none;
-  }
-  .nav-links::-webkit-scrollbar{display:none;}
-  .nav-links a{
-    font-family:var(--sans);font-size:13px;color:var(--ink-soft);
-    padding:6px 11px;border-radius:4px;white-space:nowrap;
-    transition:color .2s,background .2s;
-  }
-  .nav-links a:hover{color:var(--red-700);}
-  .nav-links a.active{color:var(--red-800);background:var(--gold-pale);font-weight:500;}
-
-  /* ===== Hero ===== */
-  .hero{
-    position:relative;
-    background:
-      radial-gradient(1200px 500px at 50% -10%,rgba(201,164,92,.25),transparent 60%),
-      linear-gradient(160deg,var(--red-900),var(--red-800) 45%,var(--red-950));
-    color:#fdf8ec;
-    padding:84px 24px 96px;
-    overflow:hidden;
-  }
-  .hero::before{
-    content:"";position:absolute;inset:18px;
-    border:1px solid rgba(230,201,138,.45);
-    pointer-events:none;
-  }
-  .hero .corner{position:absolute;width:38px;height:38px;border:2px solid var(--gold);opacity:.85;}
-  .hero .c1{top:32px;left:32px;border-right:0;border-bottom:0;}
-  .hero .c2{top:32px;right:32px;border-left:0;border-bottom:0;}
-  .hero .c3{bottom:32px;left:32px;border-right:0;border-top:0;}
-  .hero .c4{bottom:32px;right:32px;border-left:0;border-top:0;}
-  .hero-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2;}
-  .hero .kicker{
-    display:inline-flex;align-items:center;gap:14px;
-    font-family:var(--sans);font-size:13px;letter-spacing:.35em;
-    color:var(--gold-light);
-  }
-  .hero .kicker::before,.hero .kicker::after{content:"";width:46px;height:1px;background:var(--gold);}
-  .hero h1{
-    font-size:clamp(38px,7vw,68px);font-weight:900;letter-spacing:.08em;
-    margin:30px 0 20px;line-height:1.25;
-  }
-  .hero .sub{
-    font-size:clamp(15px,2.4vw,20px);color:#f1e3c4;letter-spacing:.12em;
-    margin-bottom:42px;
-  }
-  .hero .meta{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;
-    font-family:var(--sans);font-size:13px;color:#e9dcc0;
-  }
-  .hero .meta span b{color:var(--gold-light);font-weight:500;margin-right:6px;}
-  .hero .seal{
-    margin:40px auto 0;width:64px;height:64px;
-    border:2px solid var(--gold);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:15px;font-weight:700;color:var(--gold-light);
-    letter-spacing:.15em;writing-mode:vertical-rl;line-height:1.4;
-    padding:8px 0;
-  }
-
-  /* ===== 正文容器 ===== */
-  main{max-width:860px;margin:0 auto;padding:72px 24px 80px;}
-  section{margin-bottom:74px;scroll-margin-top:84px;}
-
-  .sec-head{margin-bottom:30px;}
-  .sec-no{
-    font-family:var(--sans);font-size:12px;letter-spacing:.3em;
-    color:var(--gold);
-  }
-  .sec-title{
-    font-size:clamp(24px,4vw,32px);font-weight:700;color:var(--red-800);
-    letter-spacing:.04em;margin-top:8px;position:relative;
-    padding-bottom:16px;
-  }
-  .sec-title::after{
-    content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;
-    background:linear-gradient(90deg,var(--gold),var(--gold-light));
-  }
-  p{font-size:16.5px;color:var(--ink);margin-bottom:18px;text-align:justify;}
-  .lead{font-size:18px;color:var(--ink-soft);}
-  strong{color:var(--red-700);}
-  em{font-style:normal;color:var(--red-700);}
-
-  /* 小标题 */
-  h3.sub-h{
-    font-size:19px;font-weight:700;color:var(--red-800);
-    margin:34px 0 14px;display:flex;align-items:center;gap:10px;
-  }
-  h3.sub-h::before{
-    content:"";width:8px;height:8px;background:var(--gold);
-    transform:rotate(45deg);flex:none;
-  }
-
-  /* 金线分隔 */
-  .divider{
-    display:flex;align-items:center;gap:16px;margin:46px 0;color:var(--gold);
-  }
-  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
-  .divider::after{background:linear-gradient(90deg,var(--gold),transparent);}
-  .divider span{font-size:14px;letter-spacing:.2em;}
-
-  /* 引用块 */
-  blockquote{
-    margin:26px 0;padding:22px 26px 22px 28px;
-    background:var(--paper);border:1px solid var(--line);
-    border-left:4px solid var(--gold);border-radius:4px;
-    position:relative;
-  }
-  blockquote p{margin:0;font-size:16px;color:var(--ink-soft);}
-  blockquote .cite{
-    display:block;margin-top:10px;font-family:var(--sans);font-size:12.5px;
-    color:var(--gold);letter-spacing:.06em;
-  }
-
-  /* 要点卡 */
-  .grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:16px;margin:26px 0;
-  }
-  .card{
-    background:var(--paper);border:1px solid var(--line);border-radius:6px;
-    padding:22px 20px;position:relative;overflow:hidden;
-    box-shadow:0 2px 14px rgba(90,60,20,.06);
-    transition:transform .25s,box-shadow .25s;
-  }
-  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(90,60,20,.12);}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red-700),var(--gold));}
-  .card h4{font-size:17px;color:var(--red-800);margin-bottom:10px;letter-spacing:.02em;}
-  .card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
-
-  /* 重点结论块 */
-  .key{
-    margin:28px 0;padding:22px 26px;
-    background:linear-gradient(135deg,rgba(140,31,40,.06),rgba(201,164,92,.12));
-    border:1px solid var(--gold-pale);
-    border-radius:6px;
-  }
-  .key p{margin:0;}
-
-  /* 滚动渐入动画 */
-  .fade{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
-  .fade.show{opacity:1;transform:translateY(0);}
-
-  footer{
-    background:var(--red-950);color:#e9dcc0;
-    padding:40px 24px;text-align:center;font-family:var(--sans);font-size:13px;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>破“卷”与“躺”之困——用唯物辩证法认识青年成长的两难</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SimSun", "Microsoft YaHei", serif;
+        }
+        :root {
+            --main-red: #9c1822;
+            --light-red: #c82423;
+            --gold: #d4af37;
+            --text-dark: #222;
+            --bg-light: #f8f6f6;
+            --card-bg: #ffffff;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        /* 封面 */
+        .cover {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #7b101a, #b41c28);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .cover h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+            letter-spacing: 6px;
+        }
+        .cover .sub-title {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: #f0e6cc;
+            margin-bottom: 3rem;
+        }
+        .cover .author {
+            font-size: 1.1rem;
+            color: #f5f0dc;
+        }
+        .down-tip {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 1.8s infinite;
+            margin-top: 6rem;
+        }
+        @keyframes bounce {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(12px);}
+        }
+        /* 侧边目录 */
+        .sidebar {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 24px;
+            background: rgba(255,255,255,0.92);
+            padding: 20px 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            z-index: 99;
+            max-width: 200px;
+        }
+        .sidebar h4 {
+            color: var(--main-red);
+            margin-bottom:12px;
+            border-bottom:1px solid #eee;
+            padding-bottom:6px;
+        }
+        .sidebar a {
+            display:block;
+            color:#444;
+            text-decoration:none;
+            padding:6px 4px;
+            font-size:0.9rem;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover,.sidebar a.active{
+            color:var(--main-red);
+            font-weight:bold;
+            padding-left:8px;
+        }
+        .menu-toggle{
+            display:none;
+            position:fixed;
+            bottom:24px;
+            left:24px;
+            z-index:100;
+            background:var(--main-red);
+            color:white;
+            border:none;
+            padding:10px 16px;
+            border-radius:8px;
+        }
+        /* 正文容器 */
+        .container {
+            max-width:900px;
+            margin:0 auto;
+            padding: 60px 30px;
+        }
+        .section{
+            background:var(--card-bg);
+            padding:36px 42px;
+            margin-bottom:32px;
+            border-radius:14px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.06);
+            opacity:0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+        .section.show{
+            opacity:1;
+            transform: translateY(0);
+        }
+        .section h2{
+            color:var(--main-red);
+            margin-bottom:18px;
+            padding-bottom:10px;
+            border-bottom:2px solid #eee;
+        }
+        p{
+            margin-bottom:16px;
+            font-size:1.05rem;
+        }
+        .highlight{
+            background-color:#fff2f2;
+            padding:2px 6px;
+            border-radius:4px;
+            transition:0.25s;
+        }
+        .highlight:hover{
+            background-color:#ffe3e3;
+        }
+        /* 返回顶部 */
+        .back-top{
+            position:fixed;
+            bottom:24px;
+            right:24px;
+            width:44px;
+            height:44px;
+            background:var(--main-red);
+            color:white;
+            border:none;
+            border-radius:50%;
+            font-size:18px;
+            cursor:pointer;
+            opacity:0;
+            visibility:hidden;
+            transition:0.3s;
+            z-index:99;
+        }
+        .back-top.show{
+            opacity:1;
+            visibility:visible;
+        }
+        /* 移动端适配 */
+        @media(max-width:768px){
+            .sidebar{
+                display:none;
+                top:unset;
+                left:16px;
+                bottom:70px;
+                transform:none;
+                max-width:calc(100% - 32px);
+            }
+            .sidebar.open{
+                display:block;
+            }
+            .menu-toggle{
+                display:block;
+            }
+            .container{
+                padding:30px 16px;
+            }
+            .section{
+                padding:22px 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="progress" id="progressBar"></div>
+    <!-- 封面 -->
+    <section class="cover">
+        <h1>破“卷”与“躺”之困</h1>
+        <div class="sub-title">用唯物辩证法认识青年成长的两难</div>
+        <div class="author">小组成员：XXX、XXX</div>
+        <div class="down-tip">▼</div>
+    </section>
 
-<nav>
-  <div class="nav-inner">
-    <div class="nav-brand">马原实践报告</div>
-    <div class="nav-links">
-      <a href="#abstract">摘要</a>
-      <a href="#question">问题提出</a>
-      <a href="#theory">理论依据</a>
-      <a href="#analyse">现象剖析</a>
-      <a href="#way">辩证出路</a>
-      <a href="#ref">参考文献</a>
+    <!-- 侧边目录 -->
+    <button class="menu-toggle" id="menuBtn">目录</button>
+    <div class="sidebar" id="sidebar">
+        <h4>目录</h4>
+        <a href="#abstract" class="nav-link">摘要</a>
+        <a href="#part1" class="nav-link">一、现象引入：内卷与躺平的现实表征</a>
+        <a href="#part2" class="nav-link">二、对立统一：辩证看待卷与躺</a>
+        <a href="#part3" class="nav-link">三、两点论与重点论：拒绝二元对立</a>
+        <a href="#part4" class="nav-link">四、质量互变规律：积累与节奏</a>
+        <a href="#part5" class="nav-link">五、现实案例：青年的平衡选择</a>
+        <a href="#part6" class="nav-link">六、青年启示：把握主动，辩证成长</a>
+        <a href="#end" class="nav-link">结语</a>
     </div>
-  </div>
-</nav>
 
-<header class="hero">
-  <div class="corner c1"></div>
-  <div class="corner c2"></div>
-  <div class="corner c3"></div>
-  <div class="corner c4"></div>
-  <div class="hero-inner">
-    <div class="kicker">马克思主义基本原理实践作业</div>
-    <h1>破"卷"与"躺"之困</h1>
-    <div class="sub">用唯物辩证法认识青年成长的两难</div>
-    <div class="meta">
-      <span><b>组员：</b>许志明　乔雍凯</span>
+    <div class="container">
+        <section class="section" id="abstract">
+            <h2>摘要</h2>
+            <p>当下，“内卷”与“躺平”成为青年群体中热议的两种状态，二者看似相互对立，共同构成青年成长路上的一组现实矛盾。本文运用唯物辩证法基本原理，从对立统一规律、两点论与重点论、质量互变规律出发，剖析内卷与躺平产生的内在逻辑，跳出非此即彼的简单判断，探寻青年摆脱两难困境、理性成长的路径，引导青年树立科学的成长观，在奋斗中把握自身节奏。</p>
+        </section>
+
+        <section class="section" id="part1">
+            <h2>一、现象引入：内卷与躺平的现实表征</h2>
+            <p>内卷，指在有限资源条件下，群体内部不断加剧的同质化竞争，投入持续增加，但整体收益没有同步提升，个体陷入消耗式比拼。而躺平，是部分青年面对高强度竞争压力之后产生的一种消极回避心态，选择降低期待、减少投入，以此规避竞争带来的精神内耗。</p>
+            <p>二者不是凭空出现的情绪，是社会快速发展阶段、资源分配、评价体系共同催生出来的两种应激选择。很多人容易简单贴上标签：奋斗就是内卷，休息就是躺平，这种简单化判断，恰恰忽略了现象背后复杂的矛盾关系。</p>
+        </section>
+
+        <section class="section" id="part2">
+            <h2>二、对立统一：辩证看待卷与躺</h2>
+            <p>对立统一规律是唯物辩证法的核心。内卷和躺平构成矛盾的双方，二者相互对立，又相互依存。<span class="highlight">对立性体现在：内卷强调持续投入竞争，躺平主张降低竞争欲望；同一性体现在，二者根源于同一套竞争环境，并且在一定条件下可以相互转化。</span></p>
+            <p>长期无意义内卷，持续消耗身心，很容易转向躺平逃避；而一味躺平，长期放弃自我提升，在现实压力之下，又会被迫重新卷入竞争。矛盾本身不是坏事，矛盾是事物发展的动力，关键在于我们不能被矛盾裹挟，而是学会认识矛盾、驾驭矛盾。</p>
+        </section>
+
+        <section class="section" id="part3">
+            <h2>三、两点论与重点论：拒绝二元对立</h2>
+            <p>两点论要求我们同时看到矛盾的两个方面，重点论要求抓住主要矛盾和矛盾主要方面。我们不能全盘否定奋斗，也不能全盘否定休息调整。</p>
+            <p>区分的核心是：区分<strong>良性奋斗</strong>和<strong>无效内卷</strong>。良性奋斗指向自身能力提升、长期目标，是有方向、有边界的努力；无效内卷是盲目跟风、比拼消耗，没有自我成长增益。同理，合理休息不是躺平摆烂，是恢复精力的必要环节；只有放弃目标、逃避成长的消极回避，才是真正意义上的躺平。</p>
+        </section>
+
+        <section class="section" id="part4">
+            <h2>四、质量互变规律：积累与节奏</h2>
+            <p>事物的发展依靠量变积累，达到临界点之后产生质变。成长从来不是一瞬间的冲刺，而是持续、稳定的量变过程。</p>
+            <p>内卷的误区，就是试图依靠短时间超负荷的“突击量变”强行换取结果，极易突破身心承受阈值，导致崩盘；而躺平的误区，是直接停止量变积累，自然不会迎来向上的质变。唯物辩证法告诉我们：成长需要稳定、可持续的投入节奏，张弛有度，循序渐进，才是符合客观规律的成长方式。</p>
+        </section>
+
+        <section class="section" id="part5">
+            <h2>五、现实案例：青年的平衡选择</h2>
+            <p>很多当代青年已经开始跳出二元选择。有人不再盲目跟风考证、无意义比拼，而是结合自身规划，定向深耕专业能力；有人拒绝无休止加班内耗，守住休息边界，把空余时间用来培养爱好、强健身体，维持长期稳定状态。</p>
+            <p>他们没有极端选择内卷或者躺平，而是以自身目标为标尺，自主分配精力，这正是运用辩证思维解决现实困境的生动实践。</p>
+        </section>
+
+        <section class="section" id="part6">
+            <h2>六、青年启示：把握主动，辩证成长</h2>
+            <p>第一，建立独立评价标准，不把他人的节奏当成自己的标尺，分清什么是自己真正需要的成长。</p>
+            <p>第二，学会识别无效竞争，敢于拒绝没有价值的消耗，把精力集中在核心目标上。</p>
+            <p>第三，接纳节奏的起伏，允许自己休息调整，休息不是退步，是为后续持续发展蓄力。</p>
+            <p>第四，坚持长期主义，尊重量变到质变的客观规律，拒绝急功近利。</p>
+        </section>
+
+        <section class="section" id="end">
+            <h2>结语</h2>
+            <p>“卷”与“躺”的两难，本质上是时代给青年提出的一道思考题。唯物辩证法给我们提供了理性的工具：不偏执一端，不非黑即白。青年最好的状态，既不盲目卷入内耗式竞争，也不消极躺平放弃成长，掌握自身节奏，保持清醒、稳健、持续向上，在辩证平衡之中走出属于自己的成长道路。</p>
+        </section>
     </div>
-    <div class="seal">实践报告</div>
-  </div>
-</header>
 
-<main>
-  <section id="abstract" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">01</div>
-      <h2 class="sec-title">摘要</h2>
-    </div>
-    <p class="lead">
-      “内卷”与“躺平”是当下青年群体中广泛讨论的社会现象。二者看似对立，实则是同一矛盾在不同主体上的外化表现。本文以唯物辩证法为核心工具，运用对立统一规律、质量互变规律、否定之否定规律，结合马克思异化劳动理论，辩证分析内卷与躺平的成因、内在联系，跳出非此即彼的二元思维，探寻青年良性发展的路径。
-    </p>
-  </section>
+    <button class="back-top" id="backTop">↑</button>
 
-  <section id="question" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">02</div>
-      <h2 class="sec-title">问题提出</h2>
-    </div>
-    <p>
-      在有限资源的竞争环境下，一部分青年不断加码投入，进行无意义的内部竞争，也就是我们常说的内卷；另一部分青年在竞争压力下选择降低期待、减少投入，表现为躺平。舆论常常简单将二者划分为上进与颓废的对立。但从马克思主义哲学视角来看，这种简单评判忽略了现象背后的社会矛盾。
-    </p>
-    <blockquote>
-      <p>矛盾是事物发展的源泉和动力，矛盾双方相互依存、相互贯通，并在一定条件下相互转化。</p>
-      <span class="cite">——唯物辩证法 对立统一规律</span>
-    </blockquote>
-  </section>
+    <script>
+        // 滚动渐入
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries)=>{
+            entries.forEach(item=>{
+                if(item.isIntersecting){
+                    item.target.classList.add('show');
+                }
+            })
+        },{threshold:0.12});
+        sections.forEach(s=>observer.observe(s));
 
-  <section id="theory" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">03</div>
-      <h2 class="sec-title">理论武器</h2>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <h4>对立统一规律</h4>
-        <p>内卷和躺平是矛盾的两个方面，相互对立又相互依存，没有内卷的竞争压力，也就不会大面积催生躺平心态。</p>
-      </div>
-      <div class="card">
-        <h4>质量互变规律</h4>
-        <p>合理奋斗是量变积累，超过合理边界的持续内耗，量变就会走向负面质变，引发逃避、倦怠。</p>
-      </div>
-      <div class="card">
-        <h4>否定之否定规律</h4>
-        <p>青年认知会经历：盲目竞争→倦怠躺平→理性奋斗，螺旋上升，不是简单回到原点。</p>
-      </div>
-      <div class="card">
-        <h4>异化劳动理论</h4>
-        <p>当劳动本身不再服务于人的全面发展，仅仅变成争夺资源的工具，劳动就发生异化。</p>
-      </div>
-    </div>
-  </section>
+        // 目录高亮
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll',()=>{
+            let current = '';
+            sections.forEach(sec=>{
+                const top = sec.offsetTop - 120;
+                if(window.scrollY >= top) current = sec.getAttribute('id');
+            })
+            navLinks.forEach(link=>{
+                link.classList.remove('active');
+                if(link.getAttribute('href') === '#'+current) link.classList.add('active');
+            })
+        })
 
-  <section id="analyse" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">04</div>
-      <h2 class="sec-title">现象剖析</h2>
-    </div>
-    <h3 class="sub-h">内卷：无增量的同质化竞争</h3>
-    <p>内卷的本质，是在资源总量增长有限的场景中，参与者通过不断增加劳动投入争夺原有份额，整体收益没有提升，所有人的成本持续上升。这种竞争不是创造新价值，而是存量博弈。</p>
+        // 返回顶部
+        const backTopBtn = document.getElementById('backTop');
+        window.addEventListener('scroll',()=>{
+            if(window.scrollY>400) backTopBtn.classList.add('show');
+            else backTopBtn.classList.remove('show');
+        })
+        backTopBtn.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 
-    <h3 class="sub-h">躺平：矛盾的消极回应</h3>
-    <p>躺平不是主动的价值追求，大多是内卷压力下被动产生的防御心态，是个体面对高强度竞争时的自我保护。它是矛盾另一方的显现，但并不能从根本上解决竞争的结构性矛盾。</p>
-
-    <div class="divider"><span>辩证关系</span></div>
-    <p>内卷和躺平可以相互转化：长期内卷消耗殆尽，容易转向躺平；当外部激励、发展机会出现时，躺平的个体也会重新投入奋斗。二者不是永久固定的标签。</p>
-  </section>
-
-  <section id="way" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">05</div>
-      <h2 class="sec-title">辩证出路与思考</h2>
-    </div>
-    <p>唯物辩证法告诉我们，解决矛盾不能只站在矛盾一端。既不能一味鼓吹无底线内卷，也不能把躺平当作长期选择。</p>
-    <div class="key">
-      <p><strong>核心思路：区分良性奋斗和无效内耗。</strong> 奋斗的目标应当指向人的自由全面发展，提升自身能力、创造新价值；拒绝同质化、低收益的恶性比拼。</p>
-    </div>
-    <p>对青年而言，应当把握适度原则，建立多元评价标准，不再只用单一胜负结果定义自我价值。社会层面，拓宽发展赛道、增加发展机会，才是化解内卷矛盾的根本途径。</p>
-  </section>
-
-  <section id="ref" class="fade">
-    <div class="sec-head">
-      <div class="sec-no">06</div>
-      <h2 class="sec-title">参考文献</h2>
-    </div>
-    <p>[1] 马克思主义基本原理概论. 高等教育出版社</p>
-    <p>[2] 马克思. 1844年经济学哲学手稿</p>
-  </section>
-</main>
-
-<footer>
-  <p>组员：许志明　乔雍凯 · 马克思主义基本原理实践作业</p>
-</footer>
-
-<script>
-// 滚动进度条
-const progressBar = document.getElementById('progressBar');
-window.addEventListener('scroll', ()=>{
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const percent = (scrollTop / docHeight) * 100;
-  progressBar.style.width = percent + '%';
-})
-
-// 滚动渐入动画
-const fadeEls = document.querySelectorAll('.fade');
-const observer = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting) e.target.classList.add('show');
-  })
-},{threshold:0.12})
-fadeEls.forEach(el=>observer.observe(el))
-
-// 导航高亮
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let cur = '';
-  sections.forEach(sec=>{
-    const top = sec.offsetTop - 120;
-    if(window.scrollY >= top) cur = sec.getAttribute('id');
-  })
-  navLinks.forEach(link=>{
-    link.classList.remove('active');
-    if(link.getAttribute('href') === '#'+cur) link.classList.add('active');
-  })
-})
-</script>
+        // 移动端目录开关
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        menuBtn.onclick = ()=>sidebar.classList.toggle('open');
+        navLinks.forEach(link=>{
+            link.onclick = ()=>{
+                if(window.innerWidth <=768) sidebar.classList.remove('open');
+            }
+        })
+    </script>
 </body>
 </html>
