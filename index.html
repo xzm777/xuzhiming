@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
     <title>破“内卷”与“躺平”之困——用唯物辩证法认识青年成长的两难</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif}
@@ -21,10 +21,11 @@
         button{padding:10px 18px;border:none;border-radius:8px;background:#2c5c97;color:#fff;cursor:pointer;font-size:15px}
         button:hover{background:#1f4878}
         .footer-note{margin-top:40px;text-align:center;color:#666;font-size:14px}
+        /* 手机端不再改成卡片，保持环形布局，只缩小尺寸 */
         @media (max-width:640px){
-            .home-wrap{height:auto}
-            .center-circle{width:240px;height:240px;font-size:15px}
-            .node{width:85px;height:85px;font-size:12px}
+            .home-wrap{width:min(92vw,520px);height:min(92vw,520px)}
+            .center-circle{width:220px;height:220px;font-size:14px;padding:20px}
+            .node{width:75px;height:75px;font-size:11px;padding:4px}
         }
     </style>
 </head>
