@@ -1,206 +1,918 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>破“内卷”与“躺平”之困——用唯物辩证法认识青年成长的两难</title>
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif}
-        body{background:#f4f6f9;color:#222;min-height:100vh;overflow-x:hidden}
-        .container{width:100%;min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;padding:20px}
-        .home-wrap{position:relative;width:min(90vw,720px);height:min(90vw,720px)}
-        .center-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;background:#2c5c97;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;line-height:1.6;font-weight:500;z-index:2}
-        .node{position:absolute;width:110px;height:110px;border-radius:50%;background:#4078b5;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:8px;cursor:pointer;transition:all 0.3s ease;border:2px solid #fff;z-index:3}
-        .node:hover{transform:scale(1.1);background:#1f4878}
-        .page{display:none;width:min(920px,94vw);background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 20px #00000018;margin:20px auto}
-        .page.active{display:block}
-        .page h2{color:#2c5c97;margin-bottom:20px;text-align:center}
-        .page p{line-height:1.8;margin-bottom:16px;font-size:16px}
-        .quote{background:#edf2f9;padding:16px;border-left:4px solid #2c5c97;margin:20px 0}
-        .btn-group{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-        button{padding:10px 18px;border:none;border-radius:8px;background:#2c5c97;color:#fff;cursor:pointer;font-size:15px}
-        button:hover{background:#1f4878}
-        .footer-note{margin-top:40px;text-align:center;color:#666;font-size:14px}
-        @media (max-width:640px){
-            .home-wrap{height:auto}
-            .center-circle{width:240px;height:240px;font-size:15px}
-            .node{width:85px;height:85px;font-size:12px}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3efe6">
+<title>破“内卷”与“平躺”之困 · 用唯物辩证法认识青年成长的两难</title>
+<meta name="description" content="马克思主义基本原理实践作业：以唯物辩证法的现象与本质、对立统一、质量互变、否定之否定、普遍联系与实践观点，剖析当代青年“内卷”与“平躺”的两难困境。小组成员：许志明、乔雍凯。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2b25'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23f3efe6'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f3efe6' stroke-opacity='.72' stroke-width='2' stroke-dasharray='3 5'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   0. 基础
+   ============================================================ */
+:root{
+  --paper:#f3efe6;
+  --paper-2:#fbf8f1;
+  --ink:#1c1a17;
+  --ink-2:#3a3630;
+  --muted:#8b8375;
+  --red:#9e2b25;
+  --red-2:#b8332c;
+  --gold:#b08d57;
+  --line:rgba(28,26,23,.12);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC","Source Han Serif CN",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;
+  font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 760px at 50% -14%,#fdfbf6 0,rgba(253,251,246,0) 58%),
+    radial-gradient(900px 620px at 88% 112%,#efe7d8 0,rgba(239,231,216,0) 62%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+[hidden]{display:none!important}
+::selection{background:rgba(158,43,37,.18)}
+
+/* ============================================================
+   1. 顶栏
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,239,230,.84);
+  -webkit-backdrop-filter:saturate(1.3) blur(14px);
+  backdrop-filter:saturate(1.3) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.tb-inner{
+  max-width:1180px;margin:0 auto;height:62px;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:none}
+.brand-mark{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  background:radial-gradient(120% 120% at 30% 20%,#b13c34,#7d1f1b);
+  color:#f8f1e2;display:grid;place-items:center;
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  box-shadow:0 6px 14px -6px rgba(109,22,17,.7),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text b{font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.bt-short{display:none}
+.brand-text i{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.16em;white-space:nowrap}
+.tb-meta{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.tb-course{padding-right:18px;border-right:1px solid var(--line)}
+.tb-members b{color:var(--ink-2);font-weight:600;letter-spacing:.06em}
+.progress{height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .12s linear;opacity:0}
+body.is-page .progress{opacity:1}
+
+/* ============================================================
+   2. 首页 · 环形图
+   ============================================================ */
+.view{position:relative;z-index:1}
+#home{
+  min-height:calc(100vh - 64px);padding:26px 20px 34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+}
+.orbit{
+  position:relative;margin:0 auto;
+  width:min(84vmin,632px,calc(100vh - 230px));
+  aspect-ratio:1/1;
+  font-size:clamp(8px,1.55vmin,14px);
+}
+.orbit::before{
+  content:"";position:absolute;inset:16%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(158,43,37,.11) 0,rgba(158,43,37,0) 66%);
+}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring-1{inset:13.2%;border:1px dashed rgba(158,43,37,.2);animation:spin 110s linear infinite}
+.ring-2{inset:2.4%;border:1px solid rgba(28,26,23,.07)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links line{
+  stroke:rgba(158,43,37,.2);stroke-width:.28;
+  transition:stroke .3s ease,stroke-width .3s ease;
+}
+.links line.on{stroke:rgba(158,43,37,.72);stroke-width:.52}
+
+/* 中心圆 */
+.core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:41%;aspect-ratio:1/1;border-radius:50%;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.55em;padding:0;text-align:center;text-decoration:none;
+  color:#f8f1e2;border:1px solid rgba(176,141,87,.55);
+  background:radial-gradient(125% 125% at 30% 16%,#b53d35 0%,#96261f 44%,#6b1611 100%);
+  box-shadow:0 32px 64px -30px rgba(109,22,17,.8),
+             inset 0 1px 0 rgba(255,255,255,.16),
+             inset 0 -30px 60px -40px rgba(0,0,0,.6);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;
+}
+.core:hover,.core:focus-visible{
+  transform:translate(-50%,-50%) scale(1.028);
+  box-shadow:0 38px 74px -28px rgba(109,22,17,.9),inset 0 1px 0 rgba(255,255,255,.2);
+  outline:none;
+}
+.core-kicker{
+  font-size:.63em;letter-spacing:.26em;text-indent:.26em;
+  color:rgba(248,241,226,.66);
+}
+.core-title{
+  display:flex;flex-direction:column;
+  font-family:var(--serif);font-weight:700;font-size:1.95em;line-height:1.34;
+  letter-spacing:.045em;text-shadow:0 2px 20px rgba(0,0,0,.25);
+}
+.core-title span{white-space:nowrap}
+.core-rule{display:block;width:2.4em;height:1px;background:rgba(248,241,226,.42);margin:.35em 0 .1em}
+.core-sub{font-size:.72em;line-height:1.65;color:rgba(248,241,226,.84);letter-spacing:.06em;max-width:88%}
+.core-go{
+  display:flex;align-items:center;gap:.4em;margin-top:.4em;
+  font-size:.6em;letter-spacing:.2em;color:rgba(248,241,226,.55);
+  transition:color .3s ease,letter-spacing .3s ease;
+}
+.core:hover .core-go{color:rgba(248,241,226,.92);letter-spacing:.26em}
+
+/* 环绕节点 */
+.nodes{position:absolute;inset:0;pointer-events:none}
+.node{
+  position:absolute;pointer-events:auto;
+  left:calc(50% + (var(--x) * 1%));
+  top:calc(50% + (var(--y) * 1%));
+  transform:translate(-50%,-50%);
+  width:17%;aspect-ratio:1/1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16em;
+  text-decoration:none;color:var(--ink);
+  background:rgba(251,248,241,.94);
+  border:1px solid rgba(158,43,37,.26);
+  box-shadow:0 12px 26px -20px rgba(28,26,23,.65),inset 0 1px 0 #fff;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease,
+             border-color .3s ease,box-shadow .38s ease,opacity .55s ease;
+}
+.orbit:not(.ready) .node{opacity:0;transform:translate(-50%,-50%) scale(.9)}
+.node:hover,.node:focus-visible{
+  transform:translate(-50%,-50%) scale(1.085);
+  background:var(--red);color:#f8f1e2;border-color:var(--red);
+  box-shadow:0 20px 34px -16px rgba(109,22,17,.6);
+  outline:none;
+}
+.node-num{
+  font-family:var(--serif);font-size:.66em;letter-spacing:.14em;text-indent:.14em;
+  color:var(--gold);transition:color .3s ease;
+}
+.node:hover .node-num{color:rgba(248,241,226,.72)}
+.node-name{
+  font-family:var(--serif);font-weight:700;font-size:1.4em;line-height:1;
+  letter-spacing:.08em;text-indent:.08em;
+}
+.node-sub{font-size:.62em;line-height:1.2;color:var(--muted);transition:color .3s ease;letter-spacing:.02em}
+.node:hover .node-sub{color:rgba(248,241,226,.82)}
+
+.hint{
+  margin:20px 0 0;display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:.2em;color:var(--muted);text-indent:.2em;
+}
+.hint::before,.hint::after{content:"";width:28px;height:1px;background:var(--line)}
+.hint-m{display:none}
+.foot{
+  margin-top:16px;display:flex;align-items:center;gap:14px;
+  font-size:11.5px;letter-spacing:.12em;color:var(--muted);
+}
+.foot .dot{width:3px;height:3px;border-radius:50%;background:rgba(158,43,37,.45)}
+
+/* ============================================================
+   3. 章节页
+   ============================================================ */
+.article{max-width:764px;margin:0 auto;padding:44px 24px 72px}
+.page-enter{animation:pageIn .52s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.backlink{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:30px;
+  font-size:12px;letter-spacing:.14em;color:var(--muted);text-decoration:none;
+  transition:color .25s ease,gap .25s ease;
+}
+.backlink:hover{color:var(--red);gap:11px}
+.hero{display:flex;align-items:flex-start;gap:20px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.hero-num{
+  flex:none;margin-top:2px;
+  font-family:var(--serif);font-weight:700;font-size:72px;line-height:.85;
+  letter-spacing:-.03em;color:rgba(158,43,37,.14);
+}
+.hero-body{flex:1;min-width:0}
+.kicker{
+  display:block;font-size:11px;letter-spacing:.32em;text-indent:.32em;
+  color:var(--red);font-family:var(--serif);
+}
+.hero h1{
+  margin:12px 0 0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(23px,3.4vw,32px);line-height:1.42;letter-spacing:.02em;
+}
+.lead{
+  margin:18px 0 0;padding-left:16px;border-left:3px solid var(--red);
+  font-size:15.5px;line-height:1.95;color:var(--ink-2);
+}
+.block{margin-top:44px}
+.block-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.block-h .t{
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.26em;text-indent:.26em;
+  color:var(--red);
+}
+.block-h .n{font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.85}
+.block-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.pr p,.principle p{
+  margin:0 0 15px;font-size:15.8px;line-height:2.05;color:#302d28;
+  text-align:justify;text-justify:inter-ideograph;
+}
+.pr p:last-child,.principle p:last-child{margin-bottom:0}
+.principle{
+  padding:22px 24px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(176,141,87,.11),rgba(176,141,87,.035));
+  border:1px solid rgba(176,141,87,.34);border-left:3px solid var(--gold);
+}
+.principle p{font-family:var(--serif);font-size:15.5px;color:#37322a;line-height:2.1}
+.points{list-style:none;margin:0;padding:0;counter-reset:p}
+.points li{
+  position:relative;padding-left:34px;margin-bottom:13px;
+  font-size:15.5px;line-height:1.95;color:#302d28;
+}
+.points li::before{
+  counter-increment:p;content:counter(p);
+  position:absolute;left:0;top:.35em;
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:10.5px;color:var(--red);
+  border:1px solid rgba(158,43,37,.34);
+}
+.points li:last-child{margin-bottom:0}
+.coda{
+  margin-top:44px;padding:24px 26px;border-radius:2px;
+  background:rgba(251,248,241,.75);border:1px solid var(--line);
+  border-left:3px solid rgba(158,43,37,.55);
+  font-family:var(--serif);font-size:15.5px;line-height:2.12;color:#33302a;
+  text-align:justify;text-justify:inter-ideograph;
+}
+.quote{
+  position:relative;margin:50px 0 0;padding:26px 28px 22px 54px;
+  background:rgba(158,43,37,.045);border-radius:2px;border-left:3px solid var(--red);
+}
+.quote::before{
+  content:"\201C";position:absolute;left:15px;top:6px;
+  font-family:var(--serif);font-size:48px;line-height:1;color:rgba(158,43,37,.26);
+}
+.quote p{margin:0;font-family:var(--serif);font-size:16px;line-height:2;color:#37322a}
+.quote cite{display:block;margin-top:14px;font-style:normal;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.05em}
+
+/* 翻页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
+.pager a{
+  display:flex;flex-direction:column;gap:7px;padding:15px 18px;border-radius:3px;
+  border:1px solid var(--line);background:rgba(251,248,241,.6);
+  text-decoration:none;color:inherit;
+  transition:border-color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.pager a:hover{border-color:rgba(158,43,37,.45);background:#fff;transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(28,26,23,.7)}
+.pager .dir{font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+.pager .tt{font-family:var(--serif);font-size:15px;line-height:1.5}
+.pager a.next{align-items:flex-end;text-align:right}
+
+/* 章节索引 */
+.chips{margin-top:46px}
+.chips-label{
+  display:block;font-size:11px;letter-spacing:.28em;text-indent:.28em;
+  color:var(--muted);margin-bottom:14px;
+}
+.chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.chip-list a{
+  display:inline-flex;align-items:center;padding:7px 13px;border-radius:2px;
+  border:1px solid var(--line);background:rgba(251,248,241,.6);
+  font-size:12.5px;color:var(--ink-2);text-decoration:none;letter-spacing:.04em;
+  transition:border-color .22s ease,color .22s ease,background .22s ease;
+}
+.chip-list a:hover{border-color:rgba(158,43,37,.45);color:var(--red);background:#fff}
+.chip-list a.on{background:var(--red);border-color:var(--red);color:#f8f1e2}
+.sign{
+  margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+  font-size:11.5px;letter-spacing:.12em;color:var(--muted);
+}
+
+/* 右侧导航 */
+.rail{
+  position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:13px;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+body.is-page .rail{opacity:1;pointer-events:auto}
+.rail a{position:relative;width:7px;height:7px;border-radius:50%;background:rgba(28,26,23,.16);transition:background .25s ease,transform .25s ease}
+.rail a:hover{background:var(--red);transform:scale(1.45)}
+.rail a.on{background:var(--red);box-shadow:0 0 0 3px rgba(158,43,37,.14)}
+.rail a span{
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  white-space:nowrap;font-size:11px;color:var(--ink-2);
+  background:rgba(251,248,241,.96);border:1px solid var(--line);
+  padding:3px 8px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.rail a:hover span{opacity:1}
+@media (max-width:1180px){.rail{display:none}}
+
+/* ============================================================
+   4. 响应式
+   ============================================================ */
+@media (max-width:980px){
+  .tb-course{display:none}
+  .brand-text i{display:none}
+}
+@media (max-width:620px){
+  .tb-inner{height:56px;padding:0 14px;gap:10px}
+  .bt-long{display:none}
+  .bt-short{display:inline}
+  .tm-label{display:none}
+  .tb-members{font-size:11px;letter-spacing:.04em}
+}
+@media (max-width:860px){
+  #home{min-height:auto;padding:22px 16px 30px}
+  .orbit{
+    width:100%;max-width:520px;aspect-ratio:auto;
+    font-size:14px;display:flex;flex-direction:column;gap:14px;
+  }
+  .orbit::before,.ring,.links{display:none!important}
+  .core{
+    position:static;transform:none!important;width:100%;aspect-ratio:auto;
+    border-radius:16px;padding:34px 22px;gap:0;
+  }
+  .core-title{font-size:1.62em}
+  .core-kicker{font-size:.68em}
+  .core-sub{font-size:.8em;max-width:none}
+  .core-go{font-size:.68em;margin-top:12px}
+  .nodes{position:static;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:auto}
+  .node{
+    position:static;transform:none;width:auto;aspect-ratio:auto;
+    border-radius:12px;padding:15px 12px;gap:5px;
+    box-shadow:0 8px 18px -16px rgba(28,26,23,.7);
+  }
+  .node:hover,.node:focus-visible{transform:none;box-shadow:0 10px 22px -14px rgba(109,22,17,.55)}
+  .node-name{font-size:1.32em}
+  .node-sub{font-size:.72em}
+  .orbit:not(.ready) .node{transform:scale(.96)}
+  .article{padding:26px 18px 58px}
+  .hero{gap:14px}
+  .hero-num{font-size:48px;margin-top:6px}
+  .hero h1{font-size:22px}
+  .lead{font-size:15px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{align-items:flex-start;text-align:left}
+  .sign{flex-direction:column;gap:6px}
+  .hint{font-size:11px;letter-spacing:.14em;text-align:center}
+  .hint-d{display:none}
+  .hint-m{display:inline}
+  .foot{flex-direction:column;gap:6px;text-align:center}
+  .foot .dot{display:none}
+}
+@media (max-width:359px){
+  .tb-members{font-size:10.5px}
+  .nodes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
-<body>
-<div class="container">
-    <div class="home-wrap" id="home">
-        <div class="center-circle">破“内卷”与“躺平”之困<br>用唯物辩证法认识青年成长的两难</div>
-        <div class="node" style="top:0;left:50%;transform:translate(-50%,-50%)" data-id="0">现象观察</div>
-        <div class="node" style="top:14%;right:8%;" data-id="1">产生根源</div>
-        <div class="node" style="bottom:14%;right:8%;" data-id="2">矛盾分析</div>
-        <div class="node" style="bottom:0;left:50%;transform:translate(-50%,50%)" data-id="3">把握尺度</div>
-        <div class="node" style="bottom:14%;left:8%;" data-id="4">辩证扬弃</div>
-        <div class="node" style="top:14%;left:8%;" data-id="5">普遍联系</div>
-        <div class="node" style="top:42%;right:-4%;" data-id="6">立足实践</div>
-        <div class="node" style="top:42%;left:-4%;" data-id="7">青年方向</div>
+<body class="is-home">
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="#/" aria-label="回首页">
+      <span class="brand-mark" aria-hidden="true">辩</span>
+      <span class="brand-text">
+        <b><span class="bt-long">唯物辩证法 · 青年成长的两难</span><span class="bt-short">唯物辩证法</span></b>
+        <i>马克思主义基本原理　实践作业</i>
+      </span>
+    </a>
+    <div class="tb-meta">
+      <span class="tb-course">破“内卷”与“平躺”之困</span>
+      <span class="tb-members"><span class="tm-label">小组成员　</span><b>许志明</b>　<b>乔雍凯</b></span>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- ============ 视图：总览（环形图） ============ -->
+  <section id="home" class="view">
+    <div class="orbit" id="orbit">
+      <div class="ring ring-1" aria-hidden="true"></div>
+      <div class="ring ring-2" aria-hidden="true"></div>
+      <svg class="links" id="links" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+
+      <a class="core" href="#/p/0" aria-label="进入导言">
+        <span class="core-kicker">唯物辩证法 · 八个环节</span>
+        <span class="core-title">
+          <span>破“内卷”</span>
+          <span>与“平躺”之困</span>
+        </span>
+        <span class="core-rule" aria-hidden="true"></span>
+        <span class="core-sub">用唯物辩证法认识青年成长的两难</span>
+        <span class="core-go">进入导言 →</span>
+      </a>
+
+      <div class="nodes" id="nodes"></div>
     </div>
 
-    <div id="pages">
-        <div class="page" data-page="0">
-            <h2>现象观察</h2>
-            <p>现在在学生群体里，内卷和躺平是经常被聊到的话题。内卷就是大家互相较劲，不断加码竞争，很多时候付出很多，但收益提升很小；躺平就是不想参与竞争，降低自己的期待，不去争抢资源。</p>
-            <p>这两种选择在我们身边都很常见。很多同学一边看着别人拼命努力感到焦虑，一边又会觉得很累，想摆烂休息。我们很容易直接站队，要么觉得就该拼命卷，要么觉得努力没有意义不如躺平。</p>
-            <div class="quote">
-                <p>唯物辩证法告诉我们，不能只看表面现象，简单贴好坏标签，要看到现象背后藏着的矛盾。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(1)">下一节：产生根源</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="1">
-            <h2>产生根源</h2>
-            <p>内卷和躺平不是凭空出现的。一方面升学、评奖、就业的竞争压力实实在在存在，优质资源有限，大家为了拿到机会，不自觉地互相比拼；另一方面，长期高强度竞争之后，一部分人看不到明显回报，心理上产生疲惫，就选择躺平来减少内耗。</p>
-            <p>这两种状态，其实是同一个外部环境催生出来的两种反应，不是某一类人的性格问题。压力太大，有的人选择加码追赶，有的人选择后退自保。</p>
-            <div class="quote">
-                <p>事物变化，是内部因素和外部环境共同作用的结果，外部条件会影响人的选择，但不是决定性的。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(0)">上一节：现象观察</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(2)">下一节：矛盾分析</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="2">
-            <h2>矛盾分析</h2>
-            <p>内卷和躺平就是一组对立统一的矛盾。二者看起来完全相反：一个主动去竞争，一个主动回避竞争，但它们又紧紧绑在一起。正是内卷带来的疲惫，催生了躺平的想法；大量人选择躺平，又会改变竞争的氛围。</p>
-            <p>矛盾双方可以互相影响。我们不能单独拿出来说内卷全错，或者躺平完全不对。矛盾本身没有绝对的好坏，重点是我们怎么去看待、处理这个矛盾。</p>
-            <div class="quote">
-                <p>对立统一规律：矛盾双方既相互排斥，又相互依存，在一定条件下互相转化。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(1)">上一节：产生根源</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(3)">下一节：把握尺度</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="3">
-            <h2>把握尺度</h2>
-            <p>量变达到一定程度就会发生质变，这个道理放在这里很好理解。适度的竞争可以督促我们进步，但是竞争过头，变成无意义的内卷，就只会消耗自己；适当放松休息没问题，可长期一味躺平，慢慢就会丢掉前进的动力。</p>
-            <p>所以关键就是守住这个“度”。不用盲目跟着别人疯狂内卷，也不能彻底放弃努力。找到适合自己的节奏，才是更稳妥的选择。</p>
-            <div class="quote">
-                <p>质量互变规律：做事情要坚持适度原则，防止做得过头，或者做得不够。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(2)">上一节：矛盾分析</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(4)">下一节：辩证扬弃</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="4">
-            <h2>辩证扬弃</h2>
-            <p>辩证否定不是全盘否定，也不是全盘接受。对于内卷，我们不用全盘排斥，里面“积极进取、提升自己”这部分是值得保留的；但要丢掉里面盲目攀比、无效消耗的部分。</p>
-            <p>对于躺平，也不要一棍子打死。短暂躺平休息、调整心态是正常的；但是要抛弃那种长期逃避困难、放弃目标的消极想法。取有用的部分，丢掉不好的部分，就是扬弃。</p>
-            <div class="quote">
-                <p>辩证的否定是扬弃，既克服又保留，不是简单肯定一切或者否定一切。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(3)">上一节：把握尺度</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(5)">下一节：普遍联系</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="5">
-            <h2>普遍联系</h2>
-            <p>青年的选择，不是孤立存在的。个人怎么选，和社会环境、学校氛围、家庭期待都有关系。不能只怪年轻人爱内卷或者爱躺平，要放在整个大环境里面一起看。</p>
-            <p>一个人的成长，是自己、学校、社会共同作用的结果。想要走出两难困境，不只是我们自己要调整心态，也需要外部环境慢慢改善，一起创造更加良性的竞争氛围。</p>
-            <div class="quote">
-                <p>联系具有普遍性，世界上一切事物都处在相互联系之中，不能孤立地看问题。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(4)">上一节：辩证扬弃</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(6)">下一节：立足实践</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="6">
-            <h2>立足实践</h2>
-            <p>认识最终要落到实践上，光想清楚道理还不够，要落实到日常行动。与其一直在纠结到底该卷还是该躺，不如结合自己的目标踏实做事。</p>
-            <p>我们可以根据自己的情况制定计划，把重心放在提升自身能力上，而不是单纯和别人比进度。遇到压力大的时候及时调整休息，状态好了再继续前进，在实践里面慢慢找到适合自己的方式。</p>
-            <div class="quote">
-                <p>实践是认识的来源，也是检验认识是否正确的唯一标准，理论要用来指导实际行动。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(5)">上一节：普遍联系</button>
-                <button onclick="goHome()">返回首页</button>
-                <button onclick="switchPage(7)">下一节：青年方向</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-        <div class="page" data-page="7">
-            <h2>青年方向</h2>
-            <p>作为当代大学生，我们很容易被身边的竞争节奏带着走。通过这次学习我们明白，不用非要在内卷和躺平中二选一。</p>
-            <p>我们要学会理性看待竞争，拒绝无意义的内耗，同时不丢掉向上的动力。树立属于自己的目标，按照自己的节奏稳步成长，在压力面前保持独立思考，积极投入学习和生活，走出属于我们这代青年的成长道路。</p>
-            <div class="quote">
-                <p>青年的成长道路没有标准答案，坚持独立思考、积极实践，才能跳出两难困境。</p>
-            </div>
-            <div class="btn-group">
-                <button onclick="switchPage(6)">上一节：立足实践</button>
-                <button onclick="goHome()">返回首页</button>
-            </div>
-            <div class="footer-note">小组成员：许志明、乔雍凯</div>
-        </div>
-    </div>
-</div>
+    <p class="hint">
+      <span class="hint-d">点任意一个圆，进去看看</span>
+      <span class="hint-m">点任意一张卡片，进去看看</span>
+    </p>
+    <footer class="foot">
+      <span>小组成员：许志明　乔雍凯</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>马克思主义基本原理 · 实践作业</span>
+    </footer>
+  </section>
+
+  <!-- ============ 视图：章节页 ============ -->
+  <section id="page" class="view" hidden></section>
+</main>
+
+<nav class="rail" id="rail" aria-label="章节导航"></nav>
+
 <script>
-    const homeDom = document.getElementById('home');
-    const pagesWrap = document.getElementById('pages');
-    const pageList = document.querySelectorAll('.page');
-    let current = -1;
+(function(){
+"use strict";
 
-    function render(){
-        const hash = location.hash.replace('#','');
-        if(hash === '' || hash === 'home'){
-            showHome();
-        }else{
-            const id = Number(hash);
-            if(!isNaN(id) && id>=0 && id <=7){
-                showPage(id);
-            }else{
-                showHome();
-            }
-        }
-    }
-    function showHome(){
-        homeDom.style.display='block';
-        pagesWrap.style.display='none';
-        pageList.forEach(p=>p.classList.remove('active'));
-        current = -1;
-    }
-    function showPage(id){
-        homeDom.style.display='none';
-        pagesWrap.style.display='block';
-        pageList.forEach(p=>p.classList.remove('active'));
-        document.querySelector(`.page[data-page="${id}"]`).classList.add('active');
-        current = id;
-    }
-    function goHome(){
-        location.hash='home';
-    }
-    function switchPage(id){
-        location.hash=id;
-    }
-    document.querySelectorAll('.node').forEach(node=>{
-        node.onclick=()=>{
-            const idx = node.dataset.id;
-            location.hash = idx;
-        }
-    })
-    window.addEventListener('hashchange',render);
-    render();
+/* ============================================================
+   一、内容数据
+   ============================================================ */
+var SECTIONS = [
+  {
+    num:'01', name:'现象', sub:'身边的事',
+    kicker:'第一章　身边的现象',
+    title:'内卷和平躺，其实是同一件事的两面',
+    lead:'这俩词看着一个在拼、一个在放弃，其实用的是同一把尺子。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '唯物辩证法讲，看事情不能只看表面。表面现象背后有更根本的东西，而现象往往会以颠倒的、片面的样子表现出来。所以第一步不是急着下结论，而是先把现象看清楚。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '内卷最早是说一种“没有发展的增长”：大家投入越来越多，可能拿到的好处没变多，于是每个人分到的反而更少。就像班里保研名额只有几个，所有人都去刷绩点、卷竞赛，最后名额还是那几个，只是所有人都更累了。',
+        '平躺是另一头的反应。既然拼了也不一定有用，那就先退出，把期待降下来，少花点力气，也少受点刺激。它不是没有欲望，是把欲望调到了和回报差不多的位置。',
+        '所以这两个词虽然一个在往前挤、一个干脆不排队，但它们盯的是同一样东西：自己在队伍里排第几。内卷的人怕落后，平躺的人不想再比，可他们都还站在这条队伍旁边。',
+        '看明白这一层，就不太会急着骂谁“不努力”或者“没追求”了。真要问的是：为什么大家都挤在同一条队伍里？'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '先别急着评价。看到“不努力”就下结论，往往什么也没看懂。',
+        '别把词用混：把内卷当上进，会把消耗当美德；把平躺当豁达，会把停滞当清醒。',
+        '先把“是什么”说清楚，再谈“为什么”和“怎么办”。'
+      ]}
+    ],
+    quote:{ text:'如果事物的表现形式和事物的本质会直接合而为一，一切科学就成为多余的了。', from:'马克思《资本论》第三卷' }
+  },
+  {
+    num:'02', name:'根源', sub:'从哪来的',
+    kicker:'第二章　为什么会这样',
+    title:'不全是这届年轻人的问题',
+    lead:'与其说“心态出了问题”，不如先看看大家处在什么处境里。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '社会存在决定社会意识，社会意识又会反过来影响社会存在。人怎么想，很大程度上取决于他过着什么样的生活。马克思说，人的本质“在其现实性上，是一切社会关系的总和”——要理解一种想法，得先看产生这种想法的条件。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '一是能拿来比的东西太少。升学、评奖、找工作，看得见的就那么几样：分数、名次、证书。一把尺子量所有人，大家只能挤同一条路。',
+        '二是好东西不够分。好学校、好岗位增加得慢，想进去的人增加得快，竞争自然一年比一年凶。这不是谁想卷，是不跟着跑就可能被挤出去。',
+        '三是手机把比较放大了。朋友圈、短视频里全是别人的高光时刻，看多了总觉得自己落后。以前比的是同桌，现在比的是全网。',
+        '四是做的事本身变了味。当一件事只剩下“证明我比别人强”，做起来就没意思了，剩下的只有排名。',
+        '所以这不全是哪一届人的性格问题，而是处境在人心里留下的影子。承认这一点不是推卸责任，而是把力气用在真正该改的地方。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '别把问题全算在个人头上，也别全推给环境，两种都省事，但都不准。',
+        '环境一时改不了的部分先放一放，能改的那部分自己动手。',
+        '多问一句“是什么让大家不得不这样”，比骂人有用。'
+      ]}
+    ],
+    quote:{ text:'不是人们的意识决定人们的存在，相反，是人们的社会存在决定人们的意识。', from:'马克思《〈政治经济学批判〉序言》' }
+  },
+  {
+    num:'03', name:'矛盾', sub:'一对冤家',
+    kicker:'第三章　它俩是一对',
+    title:'越卷越想躺，越躺越心慌',
+    lead:'内卷和平躺不是两个选项，是一对绑在一起的矛盾。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '矛盾就是对立统一。矛盾的两方面既互相排斥，又互相依赖，还会在一定条件下互相转化。看问题要既看到对立，也看到它们本来就绑在一起。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '互相离不开：没有内卷的压力，就没有平躺的念头；可真有一批人退出了，剩下的人反而竞争更凶，因为空出来的位置马上被填上。',
+        '会互相转化：卷不动了就躺一会儿；躺久了又不踏实——房租、家里的期待、自己那点不甘心，又把人拽回跑道。很多人就在这两头来回晃。',
+        '还互相拆台：卷的人说躺的人没出息，躺的人说卷的人在自我消耗。越是这样互相看不上，越说明谁也离不开谁——都是拿对方当参照在定义自己。',
+        '所以别在“要么卷要么躺”里二选一。要改的是让人不得不这么选的那些条件：评价的标准、机会的多少，还有我们自己怎么看待自己的价值。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '两头都看：既看到对立，也看到它们其实是一回事。',
+        '不同阶段的主要矛盾不一样：是本事不够，是方向错了，还是尺子本身有问题。',
+        '别被“要么卷要么躺”框住，这题本来就不止两个选项。'
+      ]}
+    ],
+    quote:{ text:'事物发展的根本原因，不是在事物的外部而是在事物的内部，在于事物内部的矛盾性。', from:'毛泽东《矛盾论》' }
+  },
+  {
+    num:'04', name:'分寸', sub:'过犹不及',
+    kicker:'第四章　过犹不及',
+    title:'努力过了头，也会变味',
+    lead:'努力本身没错，错的是不知道什么时候该停。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '量变到一定程度会引起质变。度就是保持事物性质的界限，超过这个界限，事情的性质就变了。做事要讲适度，既要防做过头，也要防做不到位。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '每天学两三个小时，本事是实打实往上涨的；拉到十几个小时，多出来的那部分换来的往往不是本事，而是熬夜、掉头发、和室友说不上话。这时候性质就变了，从“努力”变成了“消耗”。',
+        '平躺也有个度。歇一两周叫调整，歇上一年，原来会的东西也生疏了，那就成了荒废。',
+        '所以关键不是“多努力”还是“少努力”，而是知道自己现在在哪一段、什么时候该停一停。',
+        '换个目标也算一次质变。从“我要排进前10%”改成“我要真正学会一样能带走的本事”，要求没降低，但尺子换了，努力就又有意义了。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '用“值不值”给自己划线，别用“别人学多久”划线。',
+        '该歇就歇，但给歇假定个期限，别一歇就起不来。',
+        '与其在同一件事上无限加码，不如换一件更值得做的事。'
+      ]}
+    ],
+    quote:{ text:'量变改变事物的质，质变同样也改变事物的量。', from:'恩格斯《反杜林论》' }
+  },
+  {
+    num:'05', name:'取舍', sub:'别走极端',
+    kicker:'第五章　别走极端',
+    title:'别一棍子打死',
+    lead:'平躺是对内卷的否定，但否定不等于把一切推倒重来。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '辩证的否定不是全盘否定，而是扬弃：既克服，又保留。事物的发展要经过两次否定、三个阶段，是“肯定—否定—否定之否定”的螺旋式上升。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '第一步是否定：平躺。可这种否定容易把洗澡水和孩子一起倒掉——连“努力”本身也一起否了。而且它是“为了反对卷才躺”，说到底还是被“卷”牵着走。',
+        '第二步是否定之否定：想明白之后重新开始。不是回到从前那种瞎比较，而是把专注、积累、认真做一件事这些好东西留下，把“跟人比名次”丢掉。',
+        '这时候再努力，看着和当初一样，其实不一样了：不是为了排到谁前面，而是为了把一件事做成。',
+        '所以说“不”很容易，难的是既否定又保留。绕一圈再回来不叫倒退，那是往上走了一层。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '对现在的活法做具体分析，别一句“全都不对”就完了。',
+        '该批的是“瞎比较”，不是“努力”本身。',
+        '允许自己绕个弯，绕完能回来就是进步。'
+      ]}
+    ],
+    quote:{ text:'共产主义是私有财产即人的自我异化的积极的扬弃。', from:'马克思《1844年经济学哲学手稿》' }
+  },
+  {
+    num:'06', name:'环境', sub:'不止一人',
+    kicker:'第六章　不是一个人的事',
+    title:'个人困境背后是一整个环境',
+    lead:'一个人的选择，背后是家庭、学校、就业和整个社会。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '世界是普遍联系的。内因是事物发展的根据，外因是变化的条件，外因通过内因起作用。看问题要有整体眼光，不能把人从环境里单独拎出来。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '往边上看：一个学生的“卷”，连着家里的期待、学校的评奖规则、招聘会上的要求、行业景气不景气。只盯着个人，是看不见这些的。',
+        '往远看：升学竞争越激烈，职业教育越被看低；职业教育越被看低，大家越要挤高考。原因和结果绕成了一个圈，简单的直线归因一定说不通。',
+        '内因外因都得看：环境给条件，人做选择。只说“你不够努力”，是把责任全推给个人；只说“努力没用”，是把人当成环境的木偶。两种都太省事。',
+        '要解开这个结，个人、学校、社会三头都得动，光靠哪一头都不行。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '遇到问题先画关系图，别急着列责任表。',
+        '分清楚哪些是自己能控制的，力气花在那儿。',
+        '别人的进步不是你的天花板。'
+      ]}
+    ],
+    quote:{ text:'每个人的自由发展是一切人的自由发展的条件。', from:'马克思、恩格斯《共产党宣言》' }
+  },
+  {
+    num:'07', name:'行动', sub:'做起来看',
+    kicker:'第七章　做起来',
+    title:'想再多，不如先做起来',
+    lead:'道理讲一堆，焦虑一点没少；真去做一件事，反而踏实。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '实践是认识的基础，是认识的来源、动力和目的，也是检验认识对不对的唯一标准。马克思主义最鲜明的特点，就是它的实践性。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '关于内卷和平躺的文章看了一堆，焦虑一点没少。因为看文章只是在“解释世界”，没走到“改变世界”那一步。',
+        '只有真做起来，才知道自己适合什么、能扛住多大强度、哪种努力真的有用。这些事问谁都没用，得自己试。',
+        '而且一旦开始做具体的事，注意力就从“我排第几”挪到了“这件事怎么做好”。尺子一换，焦虑就轻了一半。',
+        '做完两周再看：身体怎么样、有没有长进、别人是不是真的需要——这些都比排名靠谱。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '把“我要超过谁”改成“我要解决哪个具体问题”。',
+        '给自己几个维度打分：能力、身体、关系、意义，别只盯一个名次。',
+        '每周交出一件能看见的小成果，比立flag管用。',
+        '把同学当队友，别只当参照物。'
+      ]}
+    ],
+    quote:{ text:'社会生活在本质上是实践的。', from:'马克思《关于费尔巴哈的提纲》' }
+  },
+  {
+    num:'08', name:'方向', sub:'往哪走',
+    kicker:'第八章　往哪走',
+    title:'我们到底想要什么样的成长',
+    lead:'破局不是换条跑道继续排位，而是想清楚自己要过什么日子。',
+    blocks:[
+      { t:'principle', label:'原理', en:'PRINCIPLE', paras:[
+        '从必然王国到自由王国，靠的是认识规律、改造世界。人的自由而全面的发展，是马克思主义最终的价值目标。'
+      ]},
+      { t:'text', label:'分析', en:'ANALYSIS', paras:[
+        '如果“反内卷”的结果只是找到一条更隐蔽的路继续比，那只是把矛盾挪了个地方，没真解决。',
+        '自由不是想干什么就干什么，而是弄明白规律之后自己做主。承认竞争存在，但不必把它当成唯一的意义来源。',
+        '对我们来说，可能就是：把“我比谁强”换成“我能做成什么”；把“别被淘汰”换成“我还能长出什么新本事”；把自己的成长，放到一群人的进步里去。',
+        '说白了就是一次次具体的选择：选一个真问题，认真做一件事，和一群实在的人待在一起。'
+      ]},
+      { t:'points', label:'我们能做点啥', en:'REFLECTION', items:[
+        '把意义从比较里拿回来，放回具体的事情上。',
+        '成长是个过程，不是名次，允许反复，也允许绕路。',
+        '一个人能不能好好发展，和身边人能不能好好发展是连着的。'
+      ]},
+      { t:'coda', text:'结语：内卷和平躺，是同一枚硬币的两面。唯物辩证法给我们的，不是一句“既要又要”的和稀泥，而是一双能看清结构的眼睛，和一套能改变处境的办法——从表面看到根子，从对立看到联系，从积累等到突破，从简单的否定走到扬弃，从一个人的困境看到一群人的处境，最后从“想明白”走到“做起来”。这大概就是我们这届破局的辩证法。' }
+    ],
+    quote:{ text:'人以一种全面的方式，作为一个完整的人，占有自己的全面的本质。', from:'马克思《1844年经济学哲学手稿》' }
+  }
+];
+
+var INTRO = {
+  num:'00', name:'导言', sub:'先说几句',
+  kicker:'导言　先说几句',
+  title:'为什么写这个',
+  lead:'内卷和平躺，是这两年同学之间最常提的两个词，也是很多人真实的状态。我们想用唯物辩证法，把这两种看着对立的处境，放回同一个环境里看一看。',
+  blocks:[
+    { t:'text', label:'选题缘由', en:'WHY', paras:[
+      '这两个词不只是网络流行语。它们其实是这代人对自身处境的一种概括：一头是被不断加码的竞争，一头是退出竞争之后的低消耗。面对这种概括，简单骂一句“不努力”，或者干脆说“努力没用”，都太省事了，也解决不了问题。',
+      '唯物辩证法好用的地方就在这儿：它让我们从表面往里看，从对立里看到联系，从眼前看到过程，最后从“想明白”走到“做点啥”。我们不打算把原理当标签贴在结论上，而是真拿它来分析身边的事。'
+    ]},
+    { t:'text', label:'怎么写的', en:'METHOD', paras:[
+      '整篇按一条线走：先看现象（是什么），再找原因（为什么），然后看这两者怎么互相牵扯（怎么互相影响），接着用质量互变和否定之否定讲它怎么变（往哪走），最后用联系和实践的观点说怎么办。',
+      '每一章对应一条原理。先讲原理，再讲身边的现实，最后说我们能做点什么。'
+    ]},
+    { t:'points', label:'八章速览', en:'STRUCTURE', items:[
+      '现象：身边的内卷和平躺。',
+      '根源：为什么会这样。',
+      '矛盾：它俩本来就是一对。',
+      '分寸：努力过头也会变味。',
+      '取舍：别一棍子打死。',
+      '环境：不是一个人的事。',
+      '行动：做起来才算数。',
+      '方向：我们想要什么样的成长。'
+    ]},
+    { t:'coda', text:'首页把这八个环节围成一个圈，不是随便排的：它们互相牵扯，转一圈又往上走一层，单拎出哪一条都算不上答案。点中间的大圆，或者任意一个小圆，就能进去看。' }
+  ],
+  quote:{ text:'人的思维是否具有客观的真理性，这不是一个理论的问题，而是一个实践的问题。', from:'马克思《关于费尔巴哈的提纲》' }
+};
+
+var ALL = [INTRO].concat(SECTIONS);
+var BASE_TITLE = '破“内卷”与“平躺”之困 · 用唯物辩证法认识青年成长的两难';
+var R = 36.5; /* 节点环绕半径（百分比） */
+
+/* ============================================================
+   二、首页渲染
+   ============================================================ */
+var orbit = document.getElementById('orbit');
+var nodesBox = document.getElementById('nodes');
+var svg = document.getElementById('links');
+var homeView = document.getElementById('home');
+var pageView = document.getElementById('page');
+var rail = document.getElementById('rail');
+var progressEl = document.getElementById('progress');
+var nodeEls = [];
+var lineEls = [];
+
+function buildHome(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var frag = document.createDocumentFragment();
+  var svgFrag = document.createDocumentFragment();
+
+  SECTIONS.forEach(function(s, i){
+    var ang = (-90 + i * 45) * Math.PI / 180;
+    var x = +(Math.cos(ang) * R).toFixed(3);
+    var y = +(Math.sin(ang) * R).toFixed(3);
+
+    var a = document.createElement('a');
+    a.className = 'node';
+    a.href = '#/p/' + (i + 1);
+    a.style.setProperty('--x', String(x));
+    a.style.setProperty('--y', String(y));
+    a.setAttribute('aria-label', '第' + s.num + '节 ' + s.title);
+    a.innerHTML =
+      '<span class="node-num">' + s.num + '</span>' +
+      '<span class="node-name">' + s.name + '</span>' +
+      '<span class="node-sub">' + s.sub + '</span>';
+    a.addEventListener('mouseenter', function(){ highlight(i, true); });
+    a.addEventListener('mouseleave', function(){ highlight(i, false); });
+    a.addEventListener('focus', function(){ highlight(i, true); });
+    a.addEventListener('blur', function(){ highlight(i, false); });
+
+    frag.appendChild(a);
+    nodeEls.push(a);
+
+    var line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', '50');
+    line.setAttribute('y1', '50');
+    line.setAttribute('x2', String(50 + x));
+    line.setAttribute('y2', String(50 + y));
+    svgFrag.appendChild(line);
+    lineEls.push(line);
+  });
+
+  nodesBox.appendChild(frag);
+  svg.appendChild(svgFrag);
+
+  nodeEls.forEach(function(n, i){
+    n.style.transitionDelay = (0.16 + i * 0.055).toFixed(3) + 's';
+  });
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){ orbit.classList.add('ready'); });
+  });
+  window.setTimeout(function(){
+    nodeEls.forEach(function(n){ n.style.transitionDelay = '0s'; });
+  }, 1800);
+
+  buildRail();
+}
+
+function highlight(i, on){
+  var line = lineEls[i];
+  if(!line) return;
+  if(on){ line.classList.add('on'); } else { line.classList.remove('on'); }
+}
+
+/* ============================================================
+   三、侧边导航
+   ============================================================ */
+function buildRail(){
+  var html = '';
+  ALL.forEach(function(item, i){
+    html += '<a href="#/p/' + i + '" data-i="' + i + '" aria-label="' + item.kicker + '">' +
+              '<span>' + item.name + '</span>' +
+            '</a>';
+  });
+  rail.innerHTML = html;
+}
+
+function setActiveRail(idx){
+  var links = rail.querySelectorAll('a');
+  for(var i = 0; i < links.length; i++){
+    if(i === idx){ links[i].classList.add('on'); }
+    else{ links[i].classList.remove('on'); }
+  }
+}
+
+/* ============================================================
+   四、章节页渲染
+   ============================================================ */
+function renderBlock(b){
+  if(b.t === 'principle'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<div class="principle">' + b.paras.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div>' +
+           '</div>';
+  }
+  if(b.t === 'text'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<div class="pr">' + b.paras.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div>' +
+           '</div>';
+  }
+  if(b.t === 'points'){
+    return '<div class="block">' +
+             '<div class="block-h"><span class="t">' + b.label + '</span><span class="n">' + b.en + '</span></div>' +
+             '<ol class="points">' + b.items.map(function(x){ return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>' +
+           '</div>';
+  }
+  if(b.t === 'coda'){
+    return '<div class="coda">' + b.text + '</div>';
+  }
+  return '';
+}
+
+function pageHTML(item, idx){
+  var prev = ALL[idx - 1];
+  var next = ALL[idx + 1];
+  var chips = '<a href="#/p/0" class="' + (idx === 0 ? 'on' : '') + '"><span>导言</span></a>';
+  SECTIONS.forEach(function(s, i){
+    chips += '<a href="#/p/' + (i + 1) + '" class="' + (idx === i + 1 ? 'on' : '') + '"><span>' + s.num + '　' + s.name + '</span></a>';
+  });
+
+  var prevHTML = prev
+    ? '<a class="prev" href="#/p/' + (idx - 1) + '"><span class="dir">← 上一节</span><span class="tt">' + prev.title + '</span></a>'
+    : '<a class="prev" href="#/"><span class="dir">← 首页</span><span class="tt">回到首页</span></a>';
+  var nextHTML = next
+    ? '<a class="next" href="#/p/' + (idx + 1) + '"><span class="dir">下一节 →</span><span class="tt">' + next.title + '</span></a>'
+    : '<a class="next" href="#/"><span class="dir">完成 →</span><span class="tt">回到首页</span></a>';
+
+  return '<article class="article page-enter">' +
+      '<a class="backlink" href="#/"><span aria-hidden="true">←</span><span>回首页</span></a>' +
+      '<header class="hero">' +
+        '<span class="hero-num" aria-hidden="true">' + item.num + '</span>' +
+        '<div class="hero-body">' +
+          '<span class="kicker">' + item.kicker + '</span>' +
+          '<h1>' + item.title + '</h1>' +
+          '<p class="lead">' + item.lead + '</p>' +
+        '</div>' +
+      '</header>' +
+      item.blocks.map(renderBlock).join('') +
+      (item.quote
+        ? '<blockquote class="quote"><p>' + item.quote.text + '</p><cite>' + item.quote.from + '</cite></blockquote>'
+        : '') +
+      '<nav class="pager" aria-label="章节翻页">' + prevHTML + nextHTML + '</nav>' +
+      '<div class="chips"><span class="chips-label">全部章节</span><div class="chip-list">' + chips + '</div></div>' +
+      '<footer class="sign"><span>小组成员：许志明　乔雍凯</span><span>马克思主义基本原理 · 实践作业</span></footer>' +
+    '</article>';
+}
+
+function showPage(idx){
+  var item = ALL[idx];
+  if(!item){ location.hash = '#/'; return; }
+
+  homeView.hidden = true;
+  pageView.hidden = false;
+  pageView.innerHTML = pageHTML(item, idx);
+
+  document.body.classList.remove('is-home');
+  document.body.classList.add('is-page');
+
+  window.scrollTo(0, 0);
+  updateProgress();
+  setActiveRail(idx);
+  document.title = item.title + ' · ' + '破“内卷”与“平躺”之困';
+
+  var art = pageView.querySelector('.article');
+  art.classList.remove('page-enter');
+  void art.offsetWidth;
+  art.classList.add('page-enter');
+}
+
+function showHome(){
+  pageView.hidden = true;
+  pageView.innerHTML = '';
+  homeView.hidden = false;
+
+  document.body.classList.add('is-home');
+  document.body.classList.remove('is-page');
+
+  window.scrollTo(0, 0);
+  progressEl.style.width = '0%';
+  setActiveRail(-1);
+  document.title = BASE_TITLE;
+}
+
+/* ============================================================
+   五、路由
+   ============================================================ */
+function route(){
+  var h = location.hash || '#/';
+  var m = h.match(/^#\/p\/(\d+)$/);
+  if(m){
+    var idx = parseInt(m[1], 10);
+    if(idx >= 0 && idx < ALL.length){ showPage(idx); return; }
+  }
+  showHome();
+}
+
+/* ============================================================
+   六、滚动进度
+   ============================================================ */
+function updateProgress(){
+  var el = document.documentElement;
+  var max = el.scrollHeight - el.clientHeight;
+  var top = window.pageYOffset || el.scrollTop || 0;
+  var p = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+  progressEl.style.width = p.toFixed(1) + '%';
+}
+
+/* ============================================================
+   七、事件绑定
+   ============================================================ */
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+
+document.addEventListener('keydown', function(e){
+  if(document.body.classList.contains('is-page')){
+    var m = (location.hash || '').match(/^#\/p\/(\d+)$/);
+    if(!m) return;
+    var idx = parseInt(m[1], 10);
+    if(e.key === 'Escape'){ location.hash = '#/'; }
+    if(e.key === 'ArrowLeft' && idx > 0){ location.hash = '#/p/' + (idx - 1); }
+    if(e.key === 'ArrowRight' && idx < ALL.length - 1){ location.hash = '#/p/' + (idx + 1); }
+  }
+});
+
+buildHome();
+route();
+})();
 </script>
 </body>
 </html>
